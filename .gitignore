@@ -1,9 +1,13 @@
 .DS_Store
 *.swp
 .~lock.*
+node_modules/
+dist/
+.astro/
 Fonts/Birdie-Standard/
 Fonts/Highbeams_Standard/
 Fonts/Sundae_Standard/
 Fonts/_*.png
+public/Fonts/_*.png
 photos/
 stadium-raw.jpg

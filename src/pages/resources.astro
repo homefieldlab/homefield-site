@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import '../styles/content.css';
+
+// Not linked from the nav yet. Add it to navLinks once the first resource is published.
+const items = (await getCollection('resources', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order || b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base
+  title="Resources — Homefield Lab"
+  description="Free guides, templates and AI skills for people working in sports, from Homefield Lab."
+  navLinks={[{ href: '/field-notes', label: 'Field notes' }, { href: '/how-we-work', label: 'How we work' }]}
+  footerLinks={[{ href: '/field-notes', label: 'Field notes' }, { href: '/how-we-work', label: 'How we work' }]}
+>
+  <section class="hero short">
+    <div class="wrap">
+      <div class="kicker">Resources</div>
+      <h1>Resources</h1>
+      <p>Free guides, templates and AI skills for people working in sports. Use them on your own, or have Homefield do it for you.</p>
+    </div>
+  </section>
+
+  <main class="wrap list">
+    {items.length === 0 && <p class="empty">The first resources are on their way.</p>}
+    {items.map((r) => (
+      <a class="post" href={`/resources/${r.id}`}>
+        <div class="tag">{r.data.kind}</div>
+        <h2>{r.data.title}</h2>
+        <p>{r.data.summary}</p>
+        <span class="more">Get the {r.data.kind.toLowerCase()} →</span>
+      </a>
+    ))}
+  </main>
+</Base>

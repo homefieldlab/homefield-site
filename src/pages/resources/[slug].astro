@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import '../../styles/content.css';
+
+export async function getStaticPaths() {
+  const items = await getCollection('resources', ({ data }) => !data.draft);
+  return items.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item);
+const d = item.data;
+---
+<Base
+  title={`${d.title} — Homefield Lab`}
+  description={d.description}
+  ogTitle={d.title}
+  ogDescription={d.summary}
+  ogType="article"
+  navLinks={[{ href: '/resources', label: 'Resources' }, { href: '/how-we-work', label: 'How we work' }]}
+  footerLinks={[{ href: '/resources', label: 'Resources' }, { href: '/how-we-work', label: 'How we work' }]}
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">Free {d.kind.toLowerCase()}</div>
+      <h1>{d.title}</h1>
+      <div class="byline">Kristin Adams, founder of Homefield Lab</div>
+    </div>
+  </section>
+
+  <article class="article">
+    <Content />
+    <div class="endmark"></div>
+  </article>
+
+  <section class="sec-panel">
+    <div class="panel">
+      <div class="eyebrow">Or have Homefield do it for you</div>
+      <div class="l">Start with a Social Tech Audit</div>
+      <p>Two to three weeks, your own data, and one clear recommendation for what to build first. A one-time fee, credited toward whatever we build together.</p>
+      <a class="btn" href="mailto:hello@homefieldlab.com?subject=Social%20Tech%20Audit">Start with an audit</a>
+    </div>
+  </section>
+</Base>

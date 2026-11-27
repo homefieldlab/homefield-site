@@ -1,0 +1,10 @@
+import { defineConfig } from 'astro/config';
+
+// Static site. build.format 'file' writes how-we-work.html (not how-we-work/index.html),
+// which matches the existing URLs together with Vercel's cleanUrls.
+export default defineConfig({
+  site: 'https://homefieldlab.com',
+  output: 'static',
+  build: { format: 'file' },
+  trailingSlash: 'never',
+});

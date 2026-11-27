@@ -1,3 +1,9 @@
 {
-  "cleanUrls": true
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/hidden-cost-of-sports-saas", "destination": "/field-notes/hidden-cost-of-sports-saas", "permanent": true }
+  ]
 }
