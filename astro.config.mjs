@@ -8,5 +8,9 @@ export default defineConfig({
   build: { format: 'file' },
   trailingSlash: 'never',
   // The old How we work page now lives on Services.
-  redirects: { '/how-we-work': '/services' },
+  redirects: {
+    '/how-we-work': '/services',
+    // The skill's README points here.
+    '/skills/roster-social-check': '/resources/keep-roster-accounts-straight/guide',
+  },
 });

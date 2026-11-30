@@ -1,0 +1,188 @@
+---
+// Free guide page (template). The landing page sends people here after they sign up.
+import Site from '../../../layouts/Site.astro';
+import '../../../styles/guide.css';
+
+const toc = [
+  { id: 'inside', label: "What's inside" },
+  { id: 'setup', label: 'Set it up' },
+  { id: 'quick', label: 'Quick start' },
+  { id: 'deep', label: 'Deep dive' },
+  { id: 'extras', label: 'The extras' },
+  { id: 'own', label: 'Make it your own' },
+  { id: 'tips', label: 'Tips from the field' },
+];
+const zip = '/downloads/roster-social-check.zip';
+---
+<Site
+  title="Guide: Keep your roster's accounts straight | Homefield Lab"
+  description="Set up and run the roster social check skill in Claude or ChatGPT: match your roster to every athlete's real accounts, flag the fakes, and build game-day tag lists."
+  current="resources"
+>
+<Fragment slot="head"><meta name="robots" content="noindex"></Fragment>
+<main>
+  <header class="hero page">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/resources">Free tools</a><span class="sep">/</span><a href="/resources/keep-roster-accounts-straight">Roster accounts</a></nav>
+      <div class="kicker">Free guide</div>
+      <h1>Keep your roster's accounts straight</h1>
+      <p class="lede">Match your current roster to every athlete's real accounts, catch the fakes and the changes, and build tag lists you can paste on game day.</p>
+      <div class="chips-meta"><span>1 AI skill + a roster template</span><span>Quick start: about 10 minutes</span><span>Deep dive: 30 to 45 minutes</span></div>
+    </div>
+  </header>
+
+  <section class="band">
+    <div class="wrap gwrap">
+      <nav class="toc" aria-label="Table of contents">
+        <div class="tt">In this guide</div>
+        {toc.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}
+        <div class="help">
+          <p>Want this running every night, with real follower counts?</p>
+          <a href="/services">See how Homefield can help →</a>
+        </div>
+      </nav>
+
+      <div class="gmain">
+        <section id="inside">
+          <h2>What's inside</h2>
+          <p>Every preseason, someone on the social team opens a spreadsheet and checks every athlete's handles by hand. Then a trade happens, a freshman changes their Instagram, a fan page starts posing as your closer, and the list is out of date again.</p>
+          <p>This guide gives you an AI skill that does the checking for you, and shows you how to use it two ways:</p>
+          <ul>
+            <li><b>Quick start:</b> name your team and get a checked roster sheet back. Good for your first run or a one-off check.</li>
+            <li><b>Deep dive:</b> start from last season's sheet, add the extras, and set it to run on a schedule. Good for keeping the list current all season.</li>
+          </ul>
+          <div class="need">
+            <h4>You'll get</h4>
+            <ul>
+              <li>A roster sheet with each athlete's Instagram, TikTok, X and YouTube handles, each with a confidence level</li>
+              <li>A one-minute summary: the main finding, the top fixes this week, and what to check by hand</li>
+              <li>Optional extras: tag lists by platform, an impostor report list, a platform gap map, and more</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="setup">
+          <h2>Set it up</h2>
+          <p>Download the skill, then add it to the AI app you use. Upload the zip file as is. Don't unzip it first.</p>
+          <div class="dl"><a class="btn" href={zip} download>Download the skill (.zip)</a><span>Free · 11 KB · plain-text instructions you can read</span></div>
+
+          <h3>In Claude</h3>
+          <ol>
+            <li><b>Turn on file creation.</b> In Settings, open Capabilities and turn on code execution and file creation. Skills need it.</li>
+            <li><b>Turn on web search</b> in the same place, so the skill can read your team's roster page.</li>
+            <li><b>Upload the skill.</b> Go to Customize, then Skills. Click "+", choose "Create skill," then "Upload a skill," and select the zip file.</li>
+            <li><b>Check that it's switched on</b> in your skills list.</li>
+          </ol>
+          <div class="tip"><b>On a Team or Enterprise plan?</b> An owner may need to turn on skills for your organization first. If you don't see these options, ask whoever manages your Claude account.</div>
+
+          <h3>In ChatGPT</h3>
+          <ol>
+            <li>In the sidebar, open <b>Plugins</b>, then <b>Skills</b>.</li>
+            <li>Choose <b>Create</b>, then <b>Upload from your computer</b>, and select the zip file.</li>
+            <li><b>Add it in each app you use.</b> Skills you add yourself don't sync between the desktop app and the web or mobile app.</li>
+          </ol>
+          <div class="tip"><b>On a Business or Enterprise workspace?</b> An admin may need to allow skills first. Menu names in both apps change from time to time. If a step doesn't match what you see, look for "Skills" in your settings or sidebar.</div>
+        </section>
+
+        <section id="quick">
+          <div class="band-in">
+            <span class="num">Skill 1</span>
+            <h2>Roster social check</h2>
+            <p>Give it a team or school. It pulls the current roster from the official page, finds each athlete's real accounts, and tells you exactly what still needs a human check.</p>
+            <div class="times"><span><b>Quick start</b> about 10 minutes, including setup</span><span><b>Deep dive</b> 30 to 45 minutes the first time</span></div>
+          </div>
+
+          <h3>Quick start: check one roster</h3>
+          <p>Use this for your first run, or any time you need a fast check on a team.</p>
+          <h4>Step 1: Start a new chat and paste this</h4>
+          <div class="copybox"><span class="txt">Check the social handles for the [TEAM OR SCHOOL] [SPORT] roster. Give me the roster sheet and the quick view.</span><button type="button" data-copy-box>Copy</button></div>
+          <p style="margin-top:12px">Swap in your team, for example "Villanova women's basketball" or "Philadelphia Phillies." In ChatGPT, you can also type @ and pick the skill.</p>
+          <h4>Step 2: Pick your format</h4>
+          <p>The skill asks once how you want the results: a table in the chat, a spreadsheet to download, or a connected Google Sheet if you have one.</p>
+          <h4>Step 3: Read the quick view first</h4>
+          <p>It's written to take a minute: one headline, the three fixes that matter this week, and the handles to check by hand, each with the reason it's uncertain.</p>
+          <div class="tip"><b>Pro tip:</b> save the sheet it gives you. Next time, you'll hand it back and the skill only has to check what changed.</div>
+        </section>
+
+        <section id="deep">
+          <h2>Deep dive: keep it current all season</h2>
+          <p>Use this once you have a sheet, or when you want the extras and a weekly run.</p>
+          <div class="need">
+            <h4>What you'll need</h4>
+            <ul>
+              <li>Your current handle sheet, from last season or last month (CSV, Excel or a Google Sheet). If you don't have one, start from the <a href="#own">roster template</a>.</li>
+              <li>Optional: follower counts from your analytics tool, with the date you pulled them</li>
+              <li>Optional: your team account's following list, pasted in, for the team follow check</li>
+            </ul>
+          </div>
+          <h4>Step 1: Hand it your sheet</h4>
+          <p>Attach your sheet and paste this:</p>
+          <div class="copybox"><span class="txt">Here's our handle sheet. Update it for the current [TEAM] roster. Keep my columns, show me what changed since this sheet, and include the tagging kit and the impostor report list.</span><button type="button" data-copy-box>Copy</button></div>
+          <p style="margin-top:12px">It keeps your columns and notes, adds a confidence column at the end, and puts a "Changes" section at the top: who's new, who's gone, whose handle moved, and who went private.</p>
+          <h4>Step 2: Clear the check-by-hand list</h4>
+          <p>The fastest way: open your team's official account and look at who it follows. It usually follows nearly every current player, so most open questions answer themselves in a few minutes.</p>
+          <h4>Step 3: Put it on a schedule</h4>
+          <p>Claude and ChatGPT can both run tasks on a schedule on paid plans. Weekly works for most teams. Switch to daily during trade deadlines, signing periods, roster cut-downs and the transfer portal.</p>
+          <div class="copybox"><span class="txt">Every Monday morning, run the roster social check for [TEAM], compare it to last week's sheet, and lead with what changed.</span><button type="button" data-copy-box>Copy</button></div>
+          <div class="tip"><b>Pro tip:</b> if you have a connected spreadsheet, have each run write to a new tab named with the date. The sheet becomes your history.</div>
+        </section>
+
+        <section id="extras">
+          <h2>The extras</h2>
+          <p>After the quick view, the skill offers these. Ask for any of them by name, or say "the full run" to get them all at once.</p>
+          <div class="tablewrap g">
+            <table>
+              <thead><tr><th>Extra</th><th>What you get</th></tr></thead>
+              <tbody>
+                <tr><td>Tagging kit</td><td>Copy-ready tag lists by platform, grouped the way you post: full roster, starters, position groups, newcomers, seniors.</td></tr>
+                <tr><td>Impostor report list</td><td>Every fake or fan account it rejected, with a link and who it imitates, so you can report it or warn the athlete.</td></tr>
+                <tr><td>Platform gap map</td><td>Who's on which platform, and the gaps, like "half the roster is on TikTok, but none of the starters are."</td></tr>
+                <tr><td>Team follow check</td><td>Current players your team account doesn't follow yet, and departed players it still does.</td></tr>
+                <tr><td>Bio check</td><td>Athletes whose bios still name a previous team or school. Needs a browser the app can use.</td></tr>
+                <tr><td>Campaign shortlist</td><td>Athletes for a sponsor campaign, grouped by platform and audience size. Needs follower counts you supply.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="own">
+          <h2>Make it your own</h2>
+          <p>The skill works out of the box, but it gets better when you tell it how your team works.</p>
+          <div class="tablewrap g">
+            <table>
+              <thead><tr><th>What</th><th>How to customize</th></tr></thead>
+              <tbody>
+                <tr><td>Platforms</td><td>Default is Instagram, TikTok, X and YouTube. Ask for fewer, for example "Instagram and TikTok only."</td></tr>
+                <tr><td>Your sheet</td><td>Share your own sheet and it keeps your columns and naming. No sheet yet? <a href="/downloads/roster-template.csv" download>Download the roster template</a>.</td></tr>
+                <tr><td>Roster source</td><td>If it can't open your official roster page, paste or upload the roster yourself.</td></tr>
+                <tr><td>Follower counts</td><td>Paste an export from your analytics tool. It only treats counts you give it as current.</td></tr>
+                <tr><td>Tag groups</td><td>Give it your lineup or position groups and the tagging kit follows them.</td></tr>
+                <tr><td>Schedule</td><td>Weekly by default, daily in busy windows. Tell it when your week starts.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tips">
+          <h2>Tips from the field</h2>
+          <ul>
+            <li><b>A blank beats a wrong handle.</b> Tagging the wrong account in a team post is worse than not tagging at all. Trust the confidence levels.</li>
+            <li><b>Watch the season label.</b> Team sites often keep last season's roster at the main roster link. The skill checks, and you should too.</li>
+            <li><b>Handles differ by platform.</b> An athlete's X handle is often not their Instagram handle. Use the tagging kit's separate lists.</li>
+            <li><b>Big weeks bring impostors.</b> After a walk-off or a viral moment, run it again. Fake accounts show up fast.</li>
+            <li><b>Check your policy for minors.</b> If your roster includes athletes under 18, follow your organization's rules before using their accounts.</li>
+          </ul>
+        </section>
+
+        <section id="more">
+          <div class="panel" style="margin-top:8px">
+            <div class="l">Need <span class="scr">more?</span></div>
+            <p>Nightly follower tracking, alerts when a handle changes, or something custom for your roster. Homefield can build it for you, and you'll own it.</p>
+            <a class="btn" href="/services">See how we work</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+</Site>

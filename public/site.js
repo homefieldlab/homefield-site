@@ -2,7 +2,7 @@
 (function(){
   var items=[
     {k:'Guide',t:'How to audit your social tech stack and find what to cut',d:'Find what your stack really costs, run the landlord test, and pick the first thing worth building.',href:'/resources/audit-your-social-tech-stack',foot:'Get the guide →'},
-    {k:'Skill',t:'Roster social check',d:'Give it your roster. Get each athlete’s real accounts, the fakes flagged, and what changed since last time.',soon:true,foot:'Free skill'},
+    {k:'Skill',t:'Roster social check',d:'Give it your roster. Get each athlete’s real accounts, the fakes flagged, and what changed since last time.',href:'/resources/keep-roster-accounts-straight',foot:'Get the free skill →'},
     {k:'Note',t:'The hidden cost of sports SaaS',d:'SaaS is cheap to start and quietly expensive to live in. Why the build-versus-buy math flipped.',href:'/field-notes/hidden-cost-of-sports-saas',foot:'Read the article →'},
     {k:'Guide',t:'Plan your season',d:'Every date that matters this season in one place, with a calendar builder and seasonal kits.',soon:true,foot:'Free guide'},
     {k:'Guide',t:'Run sponsor recaps that hold up',d:'Know what you owe each partner, and show what you delivered.',soon:true,foot:'Free guide'}
@@ -20,7 +20,7 @@
         ['Prompts','Caption and tag fixer','Fill in missing names, numbers, and game details in your photo library.']]}
     ]},
     {id:'athletes',name:'Athletes',intro:'Rosters, accounts, and the details that change mid-season.',guides:[
-      {t:'Keep your roster’s accounts straight',p:'The right handle for every athlete, the fake accounts flagged, and a tagging list you can paste on game day.',first:true,pieces:[
+      {t:'Keep your roster’s accounts straight',p:'The right handle for every athlete, the fake accounts flagged, and a tagging list you can paste on game day.',href:'/resources/keep-roster-accounts-straight',pieces:[
         ['Skill','Roster social check','Matches your current roster to each athlete’s real accounts and tells you what changed since last time.']]}
     ]},
     {id:'partnerships',name:'Partnerships',intro:'What you owe sponsors, and proof you delivered it.',guides:[
@@ -57,7 +57,7 @@
   function gcard(g){
     var st=g.href?'<span class="first">Free now</span>':(g.first?'<span class="first">First up</span>':'<span class="soon">Coming soon</span>');
     var li=g.pieces.map(function(x){return '<li><span class="pill '+x[0]+'">'+x[0]+'</span><div><b>'+x[1]+'</b><span class="w">'+x[2]+'</span></div></li>';}).join('');
-    var foot=g.href?'<a class="foot" href="'+g.href+'">Read the guide →</a>':'<a class="foot" href="#notify" data-notify>Get it when it launches →</a>';
+    var foot=g.href?'<a class="foot" href="'+g.href+'">Get the free guide →</a>':'<a class="foot" href="#notify" data-notify>Get it when it launches →</a>';
     return '<div class="gcard"><div class="top"><span class="pill Guide">Guide</span>'+st+'</div><h3>'+g.t+'</h3><p>'+g.p+'</p><div class="cw">Comes with</div><ul>'+li+'</ul>'+foot+'</div>';
   }
   function card(i){
@@ -104,6 +104,40 @@
       var ok=f.querySelector('.ok');if(ok)ok.hidden=false;
     });
   });
+  // Guide landing: sign-up dialog
+  var dlg=document.getElementById('gate');
+  if(dlg){
+    document.querySelectorAll('[data-gate]').forEach(function(b){b.addEventListener('click',function(){
+      if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+      var i=dlg.querySelector('input');if(i)i.focus();});});
+    dlg.querySelector('[data-close]').addEventListener('click',function(){dlg.close();});
+    dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+    var gf=dlg.querySelector('form');
+    gf.addEventListener('submit',function(e){
+      e.preventDefault();
+      var inp=gf.querySelector('input[type=email]'),em=inp.value.trim();
+      if(!em||em.indexOf('@')<1){inp.focus();inp.setAttribute('aria-invalid','true');return;}
+      // Hook for the signup tool (for example a HubSpot form). Until one is connected, nothing is stored.
+      if(typeof window.hfCapture==='function'){try{window.hfCapture(em,location.pathname);}catch(err){}}
+      location.href=gf.dataset.next;
+    });
+  }
+  // Guide page: copy buttons and table-of-contents highlight
+  document.querySelectorAll('[data-copy-box]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.parentNode.querySelector('.txt').textContent;
+      var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1600);};
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){});}
+    });
+  });
+  var tocLinks=document.querySelectorAll('.toc a[href^="#"]');
+  if(tocLinks.length&&'IntersectionObserver' in window){
+    var byId={};tocLinks.forEach(function(a){byId[a.getAttribute('href').slice(1)]=a;});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting&&byId[en.target.id]){tocLinks.forEach(function(a){a.classList.remove('on');});byId[en.target.id].classList.add('on');}
+    });},{rootMargin:'-20% 0px -70% 0px'});
+    Object.keys(byId).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});
+  }
   // Free tools menu
   var drop=document.querySelector('.hf-drop');
   if(drop){
