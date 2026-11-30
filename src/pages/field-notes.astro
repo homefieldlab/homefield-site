@@ -1,33 +1,32 @@
 ---
-import Base from '../layouts/Base.astro';
+import Site from '../layouts/Site.astro';
 import { getCollection } from 'astro:content';
-import '../styles/content.css';
+import '../styles/article.css';
 
 const notes = (await getCollection('field-notes', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
-<Base
-  title="Field Notes — Homefield Lab"
-  description="Field Notes from Homefield Lab: a product-led dev shop's point of view on custom social and AI technology for sports."
-  navLinks={[{ href: '/how-we-work', label: 'How we work' }]}
-  footerLinks={[{ href: '/how-we-work', label: 'How we work' }]}
->
-  <section class="hero short">
+<Site title="Articles | Homefield Lab" description="Articles from Homefield Lab on tools, data, and AI in sports." current="resources">
+<main>
+  <header class="hero page">
     <div class="wrap">
-      <div class="kicker">Field Notes</div>
-      <h1>Field Notes</h1>
-      <p>A product-led dev shop's point of view on custom social and AI technology for sports.</p>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/resources">Free tools</a><span class="sep">/</span><span aria-current="page">Articles</span></nav>
+      <div class="kicker">Articles</div>
+      <h1>How we think about it</h1>
+      <p class="lede">Points of view on tools, data, and AI in sports.</p>
+    </div>
+  </header>
+  <section class="band">
+    <div class="wrap posts">
+      {notes.map((note) => (
+        <a class="post" href={`/field-notes/${note.id}`}>
+          <div class="tag">{note.data.tag}</div>
+          <h2>{note.data.title}</h2>
+          <p>{note.data.summary}</p>
+          <span class="more">Read the article →</span>
+        </a>
+      ))}
     </div>
   </section>
-
-  <main class="wrap list">
-    {notes.map((note) => (
-      <a class="post" href={`/field-notes/${note.id}`}>
-        <div class="tag">{note.data.tag}</div>
-        <h2>{note.data.title}</h2>
-        <p>{note.data.summary}</p>
-        <span class="more">Read the note →</span>
-      </a>
-    ))}
-  </main>
-</Base>
+</main>
+</Site>

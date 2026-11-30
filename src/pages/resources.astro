@@ -1,35 +1,60 @@
 ---
-import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-import '../styles/content.css';
-
-// Not linked from the nav yet. Add it to navLinks once the first resource is published.
-const items = (await getCollection('resources', ({ data }) => !data.draft))
-  .sort((a, b) => a.data.order - b.data.order || b.data.date.valueOf() - a.data.date.valueOf());
+import Site from '../layouts/Site.astro';
 ---
-<Base
-  title="Resources — Homefield Lab"
-  description="Free guides, templates and AI skills for people working in sports, from Homefield Lab."
-  navLinks={[{ href: '/field-notes', label: 'Field notes' }, { href: '/how-we-work', label: 'How we work' }]}
-  footerLinks={[{ href: '/field-notes', label: 'Field notes' }, { href: '/how-we-work', label: 'How we work' }]}
->
-  <section class="hero short">
+<Site title="Free tools for sports organizations | Homefield Lab" description="Free guides, tools, and AI skills for the people who run sports organizations." current="resources">
+<main>
+  <header class="hero page">
     <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span aria-current="page">Resources</span></nav>
       <div class="kicker">Resources</div>
-      <h1>Resources</h1>
-      <p>Free guides, templates and AI skills for people working in sports. Use them on your own, or have Homefield do it for you.</p>
+      <h1>Get better at this, for free</h1>
+      <p class="lede">Free guides, tools, and AI skills for the people who run sports organizations. Every guide comes with the pieces to do the work. Use them on your own, or have Homefield do it for you.</p>
+    </div>
+  </header>
+  <section class="band">
+    <div class="wrap">
+      <div class="eyebrow">What you get</div>
+      <h2 class="sec-title" style="margin-bottom:22px">One guide, plus the pieces to do the work</h2>
+      <div class="fmts">
+        <div><span class="pill Guide">Guide</span><p>The how-to. Read it start to finish, or jump to the part you need.</p></div>
+        <div><span class="pill Tool">Tool</span><p>A small web app. Open it in your browser, nothing to install.</p></div>
+        <div><span class="pill Skill">Skill</span><p>Add it to Claude or ChatGPT once, then ask for the job by name.</p></div>
+        <div><span class="pill Prompts">Prompts</span><p>Copy, paste, and fill in the blanks. Works in any AI chat.</p></div>
+        <div><span class="pill Template">Template</span><p>A doc or sheet to copy and make your own.</p></div>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by area">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">Everything</button>
+        <button class="chip" type="button" data-f="social" aria-pressed="false">Social and content</button>
+        <button class="chip" type="button" data-f="athletes" aria-pressed="false">Athletes</button>
+        <button class="chip" type="button" data-f="partnerships" aria-pressed="false">Partnerships</button>
+        <button class="chip" type="button" data-f="fans" aria-pressed="false">Fans</button>
+        <button class="chip" type="button" data-f="operations" aria-pressed="false">Operations</button>
+        <button class="chip" type="button" data-f="articles" aria-pressed="false">Articles</button>
+      </div>
+      <div data-list="catalog"></div>
     </div>
   </section>
-
-  <main class="wrap list">
-    {items.length === 0 && <p class="empty">The first resources are on their way.</p>}
-    {items.map((r) => (
-      <a class="post" href={`/resources/${r.id}`}>
-        <div class="tag">{r.data.kind}</div>
-        <h2>{r.data.title}</h2>
-        <p>{r.data.summary}</p>
-        <span class="more">Get the {r.data.kind.toLowerCase()} →</span>
-      </a>
-    ))}
-  </main>
-</Base>
+  <section class="band" style="padding-top:0" id="notify">
+    <div class="wrap">
+      <div class="panel">
+        <div class="l">Get each one <span class="scr">the day</span> it launches</div>
+        <p>One email when a new guide is ready. No sales calls unless you ask for one.</p>
+        <form class="lead" novalidate>
+          <input type="email" placeholder="you@team.com" autocomplete="email" aria-label="Work email">
+          <button class="btn" type="submit">Send them to me</button>
+          <div class="ok" hidden>Thanks. Your email app should open with the request ready to send.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="band alt">
+    <div class="wrap">
+      <div class="eyebrow">Where to next</div>
+      <div class="next" style="margin-top:14px">
+        <a href="/services"><div class="k">Have Homefield do it</div><div class="t">Start with a Social Tech Audit</div><p>We run the guide for you, with an outside view and your own data.</p></a>
+        <a href="/"><div class="k">Back to the start</div><div class="t">How Homefield thinks about it</div><p>The outcome gap, closing it, and rent or own.</p></a>
+      </div>
+    </div>
+  </section>
+</main>
+</Site>

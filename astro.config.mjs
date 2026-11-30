@@ -7,4 +7,6 @@ export default defineConfig({
   output: 'static',
   build: { format: 'file' },
   trailingSlash: 'never',
+  // The old How we work page now lives on Services.
+  redirects: { '/how-we-work': '/services' },
 });

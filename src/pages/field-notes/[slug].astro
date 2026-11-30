@@ -1,7 +1,7 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Site from '../../layouts/Site.astro';
 import { getCollection, render } from 'astro:content';
-import '../../styles/content.css';
+import '../../styles/article.css';
 
 export async function getStaticPaths() {
   const notes = await getCollection('field-notes', ({ data }) => !data.draft);
@@ -12,36 +12,30 @@ const { note } = Astro.props;
 const { Content } = await render(note);
 const d = note.data;
 ---
-<Base
-  title={`${d.title} — Homefield Lab`}
-  description={d.description}
-  ogTitle={d.ogTitle ?? d.title}
-  ogDescription={d.ogDescription ?? d.summary}
-  ogType="article"
-  navLinks={[{ href: '/field-notes', label: 'Field notes' }, { href: '/how-we-work', label: 'How we work' }]}
-  footerLinks={[{ href: '/field-notes', label: 'Field notes' }, { href: '/how-we-work', label: 'How we work' }]}
->
-  <section class="hero">
+<Site title={`${d.ogTitle ?? d.title} | Homefield Lab`} description={d.ogDescription ?? d.description} ogType="article" current="resources">
+<main>
+  <header class="hero page">
     <div class="wrap">
-      <div class="kicker">Field Note</div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/field-notes">Articles</a></nav>
+      <div class="kicker">{d.tag}</div>
       <h1>{d.title}</h1>
-      <div class="byline">{d.byline}</div>
+      <p class="lede">{d.byline}</p>
     </div>
-  </section>
-
+  </header>
   <article class="article">
     <Content />
     <div class="endmark"></div>
   </article>
-
   {d.cta && (
-    <section class="sec-panel">
-      <div class="panel">
-        <div class="eyebrow">{d.cta.eyebrow}</div>
-        <div class="l">{d.cta.heading}</div>
-        <p>{d.cta.body}</p>
-        <a class="btn" href={d.cta.href}>{d.cta.label}</a>
+    <section class="band">
+      <div class="wrap">
+        <div class="panel">
+          <div class="l">{d.cta.heading}</div>
+          <p>{d.cta.body}</p>
+          <a class="btn" href={d.cta.href}>{d.cta.label}</a>
+        </div>
       </div>
     </section>
   )}
-</Base>
+</main>
+</Site>
