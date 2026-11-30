@@ -285,3 +285,11 @@ body{margin:0}
 .posts{display:grid;gap:20px;max-width:760px}
 .hf-links > a,.hf-drop > button{white-space:nowrap}
 @media (max-width:420px){.hf-nav{padding:14px 16px 0}.hf-brand img{height:42px}.hf-links{gap:12px}.hf-drop > button::after{margin-left:5px}}
+
+/* Centered page heroes, matching the live homefieldlab.com */
+.hero .wrap{text-align:center}
+.hero .kicker::after{content:"";width:26px;height:2px;background:var(--red)}
+.hero h1{margin-left:auto;margin-right:auto}
+.hero .lede{margin-left:auto;margin-right:auto}
+.hero .actions{justify-content:center}
+.hero .crumbs{justify-content:center}
