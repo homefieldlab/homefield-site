@@ -45,11 +45,11 @@ async function findOrCreatePerson(email, name) {
 
 function answersText(s) {
   const lines = [
-    ["Org type", s.org], ["Team", s.team], ["League or sport", s.league], ["Area", s.area],
+    ["Org type", s.org], ["Team", s.team], ["League or sport", s.league], ["Area", s.area], ["Trades data with", s.connects.join(", ")],
     ["Data", s.data.map((d) => `${d} (${(s.where[d] || []).join(", ") || "not sure"})`).join("; ")],
     ["Tools", s.tools.join(", ")], ["Other tools", s.other],
     ["Comes together", s.together.join(", ")], ["Re-entered by hand", s.reenter], ["Places pulled for report", s.places],
-    ["Time per report", s.time], ["How often", s.freq], ["When numbers don't match", s.mismatch],
+    ["Time per report", s.time], ["How often", s.freq + (s.freq === "Around each game or event" && s.events ? ` (${s.events} a year)` : "")], ["When numbers don't match", s.mismatch],
     ["One person holds the numbers", s.one], ["Needs answers", s.speed], ["When the report is late or wrong", s.stake.join(", ")], ["AI use", s.ai],
   ];
   return lines.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
@@ -63,6 +63,7 @@ async function saveToAttio(email, name, s, m) {
     org_type: s.org,
     league: s.league,
     area: s.area,
+    trades_data_with: s.connects.join(", "),
     data_types: s.data.join(", "),
     tools: [...s.tools, ...s.other.split(",").map((x) => x.trim()).filter(Boolean)].join(", "),
     comes_together: s.together.join(", "),
@@ -72,7 +73,7 @@ async function saveToAttio(email, name, s, m) {
     all_answers: answersText(s),
   };
   if (m.score !== null) values.ownership_score = m.score;
-  if (m.hours !== null) values.report_hours = m.hours;
+  if (m.hours !== null) { values.report_hours = m.hours; values.report_cost = m.cost; }
   Object.keys(values).forEach((k) => { if (values[k] === "") delete values[k]; });
   // Adds them to the list, or updates their entry if they've taken the check before.
   // Stage is left for you to set in Attio, so a retake never resets it.
@@ -103,7 +104,7 @@ async function sendMap(email, s, m, optin, name) {
       headline: m.headline,
       ownership: m.score === null ? "Not enough answers" : `${m.score}%`,
       paid_tools: m.paid.length,
-      hours: m.hours === null ? "Not enough answers" : `${m.hours.toLocaleString("en-US")} hours a year`,
+      hours: m.hours === null ? "Not enough answers" : `${m.hours.toLocaleString("en-US")} hours a year, about ${m.weeks} work weeks`,
       report_name: m.role.report,
       places: m.totalPlaces,
       flag_1: flag(0),
