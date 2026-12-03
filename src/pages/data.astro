@@ -1,0 +1,273 @@
+---
+// Where's Your Data check (lead magnet). Logic lives in src/lib/wheres-your-data.js.
+// Submissions go to /api/wheres-your-data (Attio list + Loops map email).
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where's Your Data? | Homefield Lab</title>
+<meta name="description" content="Map where your team's data lives, where it comes together, and what that costs you. About three minutes.">
+<meta property="og:title" content="Where's your data?">
+<meta property="og:description" content="A free three-minute check for sports teams and leagues. Map where your data lives and what it costs you.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style is:global>
+@font-face{font-family:"Birdie";src:url("/Fonts/birdie.woff2") format("woff2");font-display:swap}
+:root{--navy:#1C4763;--navy2:#163a51;--red:#C32C2A;--cream:#EFE8D7;--bg:#F7F3EA;--card:#fff;--ink:#16263a;--muted:#5d6878;--line:#e3dccb;--soft:#eef2f6;--green:#1F7F57;
+  --disp:"Birdie","Poppins",sans-serif;--sans:"Poppins",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.top{background:var(--navy);color:#fff;padding:20px max(5vw,16px) 18px}
+.top .in{max-width:760px;margin:0 auto}
+.bar-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.bar-top img{height:46px;width:auto;display:block}
+.bar-top a.small{font-size:14px;text-decoration:none;color:#d7dcea}
+h1{font-family:var(--disp);font-weight:400;font-size:clamp(32px,5.4vw,48px);line-height:1.05;margin:0 0 8px;letter-spacing:.5px;text-wrap:balance}
+.lede{color:#d7dcea;margin:0;max-width:600px}
+.prog{display:flex;gap:6px;margin-top:16px}
+.prog i{flex:1;height:6px;border-radius:4px;background:#2f5d7b}
+.prog i.on{background:var(--cream)}
+.steplab{font-size:13px;color:#c9d6e3;margin-top:8px}
+main{max-width:760px;margin:0 auto;padding:24px max(5vw,16px) 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px}
+h2{font-size:22px;line-height:1.25;margin:0 0 4px;font-weight:600}
+.hint{color:var(--muted);margin:0 0 14px;font-size:15px}
+.q{margin:18px 0 0}
+.q>b{display:block;font-size:16px;font-weight:600;margin-bottom:8px}
+.q small{color:var(--muted);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--muted)}
+.chip:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #6b8fd6;outline-offset:2px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.sub{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px}
+.sub b{font-size:15px}
+.grp{margin-top:14px}
+.grp h3{font-size:14px;color:var(--muted);font-weight:600;margin:0 0 8px}
+input[type=text],input[type=email]{font:inherit;font-size:16px;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;font-size:16px;min-height:46px;padding:11px 22px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.link{font:inherit;background:none;border:0;color:var(--red);font-weight:600;cursor:pointer;padding:8px 0;min-height:44px}
+.headline{font-size:clamp(22px,3.4vw,29px);line-height:1.25;margin:0 0 6px;text-wrap:balance}
+.row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.dt{font-weight:600}
+.places{display:flex;flex-wrap:wrap;gap:6px}
+.pl{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--soft)}
+.pl.warn{background:#f7e0dd;color:var(--red);font-weight:600}
+.stats{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.big{font-size:clamp(30px,4.4vw,40px);font-weight:700;line-height:1;white-space:nowrap}
+.big.r{color:var(--red)}
+.cap{color:var(--muted);font-size:14px;margin-top:6px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--soft);margin:12px 0 8px}
+.bar span{display:block;height:100%}
+.acc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;font-size:14px;align-items:start}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap;color:#16203A}
+.t-api{background:#bfe7cf}.t-gated{background:#f6e3a1}.t-export{background:#c7dbf5}.t-unc{background:#dcdfe5}
+ul.flags{margin:8px 0 0;padding-left:20px}
+ul.flags li{margin:6px 0}
+.ba{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.side{border:1px solid var(--line);border-radius:12px;padding:14px}
+.side h3{font-size:15px;margin:0 0 4px}
+.meetline{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--red)}
+.after{background:var(--navy);border-color:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center}
+.after .pl{background:#2f5d7b;color:#fff}
+.after .places{justify-content:center;margin-top:6px}
+.down{font-size:20px;color:#b9c8d6;margin:4px 0}
+.hub{background:#fff;color:#16203A;font-weight:700;border-radius:10px;padding:10px 14px;width:100%}
+.hub.ai{background:#3fae79;color:#0e2a1d}
+.qa{display:grid;gap:12px}
+.ex{border-left:3px solid var(--green);padding:2px 0 2px 12px}
+.ask{margin:0;font-weight:600}
+.ans{margin:4px 0 0;color:var(--muted)}
+.cta{background:var(--navy);color:#fff;border-radius:14px;padding:22px}
+.cta h2{color:#fff;font-family:var(--disp);font-weight:400;font-size:30px;letter-spacing:.5px}
+.cta p{color:#d7dcea}
+.mail{display:grid;gap:10px;margin-top:14px}
+.mail .row2{display:flex;gap:8px;flex-wrap:wrap}
+.mail .row2 input{flex:1 1 200px}
+.optin{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#d7dcea}
+.optin input{margin-top:4px;width:18px;height:18px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.cta .note{color:#b9c8d6}
+.msg{font-size:15px;margin:4px 0 0;color:#fff}
+.msg.err{color:#ffd2cc}
+.savebar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.printhead{display:none}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:0 24px 28px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.ba,.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card,.stat{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media print{
+  body{background:#fff}
+  .top,.nav,.savebar,.cta form,.cta .msg,footer{display:none!important}
+  .printhead{display:block;font-family:var(--disp);font-size:22px;color:var(--navy);margin:0 0 12px}
+  main{padding:0;max-width:none}
+  .card,.stat,.cta,.side{break-inside:avoid;animation:none}
+  .after,.cta{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="bar-top"><a href="/"><img src="/logo2-white.png" alt="Homefield Lab"></a><a class="small" href="mailto:hello@homefieldlab.com?subject=Where's%20your%20data">Questions? Email us</a></div>
+  <h1>Where's your data?</h1>
+  <p class="lede">Map where your team's data lives, where it comes together, and what that costs you. About three minutes.</p>
+  <div class="prog" id="prog"></div>
+  <div class="steplab" id="steplab"></div>
+</div></header>
+<main id="app" aria-live="polite"></main>
+<footer>&copy; Homefield Lab &middot; <a href="/">homefieldlab.com</a></footer>
+
+<script>
+import { TOOLS, ACC, ORGS, DATA, WHERE, TOGETHER, REENTER, PLACES, MISMATCH, ONE, SPEED, STAKE, AI, HOURS, FREQ, ROLES, emptyState, cleanState, roleOf, computeMap, decodeState } from "../lib/wheres-your-data.js";
+
+const STEPS = ["About you", "Your data", "Your tools", "How it comes together", "Your map"];
+let s = emptyState();
+let contact = { email: "", name: "", optin: false, sent: false };
+const app = document.getElementById("app");
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const chips = (key, opts, multi, max) => `<div class="chips" role="group">${opts.map((o) => { const on = multi ? (s[key] || []).includes(o) : s[key] === o; return `<button type="button" class="chip${on ? " on" : ""}" aria-pressed="${on}" data-k="${key}" data-v="${esc(o)}" data-m="${multi ? 1 : 0}" data-max="${max || 0}">${esc(o)}</button>`; }).join("")}</div>`;
+const q = (label, inner, small) => `<div class="q"><b>${label}${small ? ` <small>${small}</small>` : ""}</b>${inner}</div>`;
+const navBtns = (nextLabel) => `<div class="nav">${s.step > 0 ? `<button type="button" class="btn ghost" data-go="-1">Back</button>` : `<button type="button" class="link" data-sample="1">See an example result</button>`}<button type="button" class="btn${s.step === 3 ? " red" : ""}" data-go="1">${nextLabel || "Next"}</button></div>`;
+
+function stepAbout() {
+  return `<section class="card"><h2>About you</h2><p class="hint">So the map speaks your language.</p>
+${q("What kind of organization?", chips("org", ORGS))}
+<div class="two">${q("Your team or organization", `<input type="text" id="team" value="${esc(s.team)}" placeholder="For example: Philadelphia Union" maxlength="80">`)}
+${q("League or sport", `<input type="text" id="league" value="${esc(s.league)}" placeholder="For example: NFL, NWSL, Big Ten" maxlength="80">`)}</div>
+${q("Which area is yours?", chips("area", Object.keys(ROLES)))}
+</section>${navBtns()}`;
+}
+function stepData() {
+  return `<section class="card"><h2>Your data</h2><p class="hint">Pick the data your team relies on most, then tell us where each one lives.</p>
+${q("What data does your team rely on most?", chips("data", DATA, true, 4), "Up to 4")}
+${s.data.map((d) => `<div class="sub"><b>Where does ${esc(d.toLowerCase())} live?</b> <small class="hint">Pick all that apply</small><div class="chips" style="margin-top:8px">${WHERE.map((w) => { const on = (s.where[d] || []).includes(w); return `<button type="button" class="chip${on ? " on" : ""}" aria-pressed="${on}" data-w="${esc(d)}" data-v="${esc(w)}">${esc(w)}</button>`; }).join("")}</div></div>`).join("")}
+</section>${navBtns()}`;
+}
+function stepTools() {
+  return `<section class="card"><h2>Your tools</h2><p class="hint">Tick what your team uses. Skip what you're not sure about.</p>
+${Object.entries(TOOLS).map(([g, list]) => `<div class="grp"><h3>${g}</h3>${chips("tools", list.map((t) => t[0]), true)}</div>`).join("")}
+${q("Anything else?", `<input type="text" id="other" value="${esc(s.other)}" placeholder="Other tools, separated by commas" maxlength="200">`)}
+</section>${navBtns()}`;
+}
+function stepTogether() {
+  const r = roleOf(s);
+  return `<section class="card"><h2>How it comes together</h2><p class="hint">This is where most teams lose the time.</p>
+${q("When you need data from more than one place, where does it come together?", chips("together", TOGETHER, true), "Pick all that apply")}
+${q("How often does someone enter the same information in more than one place?", chips("reenter", REENTER))}
+${q(`Think of your ${r.report}. How many places do you pull from?`, chips("places", PLACES))}
+${q("How long does it take to put together?", chips("time", Object.keys(HOURS)))}
+${q("How often do you make it?", chips("freq", Object.keys(FREQ)))}
+${q("When numbers from two tools don't match, what happens?", chips("mismatch", MISMATCH))}
+${q("Is there one person everyone asks for the numbers?", chips("one", ONE))}
+${q("How quickly do you need answers?", chips("speed", SPEED))}
+${q("What happens when that report is late or wrong?", chips("stake", STAKE, true), "Pick all that apply")}
+${q("How is your org using AI right now?", chips("ai", AI))}
+</section>${navBtns("Show my map")}`;
+}
+function mailBlock() {
+  if (contact.sent) return `<p class="msg">Done. Your map is on its way to <b>${esc(contact.email)}</b>. If it isn't there in a few minutes, check your spam folder.</p>`;
+  return `<form class="mail" id="mail" novalidate>
+<div class="row2"><input type="text" id="cname" value="${esc(contact.name)}" placeholder="Your name" aria-label="Your name" maxlength="80" autocomplete="name"><input type="email" id="email" value="${esc(contact.email)}" placeholder="you@team.com" aria-label="Work email" required autocomplete="email"></div>
+<label class="optin"><input type="checkbox" id="optin"${contact.optin ? " checked" : ""}> Also send me Homefield's occasional notes on data and AI in sports. No spam, unsubscribe anytime.</label>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+<div><button class="btn red" type="submit" id="sendbtn">Email me my map</button></div>
+<p class="msg" id="mailmsg" role="status"></p>
+</form>`;
+}
+function results() {
+  const m = computeMap(s), r = m.role;
+  const where = (d) => (s.where[d] && s.where[d].length ? s.where[d] : ["Not sure"]);
+  const sub = [s.team, s.league, s.org].filter(Boolean).map(esc).join(" · ");
+  return `<p class="printhead">Homefield Lab · Where's your data?</p>
+<div class="savebar"><button type="button" class="btn ghost" data-print="1">Save as PDF</button></div>
+<section class="card"><p class="hint" style="margin:0 0 4px">Your data map${sub ? " · " + sub : ""}</p>
+<h2 class="headline">${esc(m.headline)}</h2>
+<div class="ba">
+<div class="side"><h3>Today</h3>${s.data.map((d) => `<div class="row"><div class="dt">${esc(d)}</div><div class="places">${where(d).map((x) => `<span class="pl${/head|PDF|Spreadsheet/.test(x) ? " warn" : ""}">${esc(x)}</span>`).join("")}</div></div>`).join("")}
+<p class="meetline">Where it comes together: <b>${esc(m.meetText)}</b></p></div>
+<div class="side after"><h3>With your data in one place</h3><div class="places">${s.data.map((d) => `<span class="pl">${esc(d)}</span>`).join("")}</div><div class="down" aria-hidden="true">↓</div><div class="hub">One place you own</div><div class="down" aria-hidden="true">↓</div><div class="hub ai">Ask your AI, and get answers across all of it</div></div>
+</div></section>
+<div class="stats">
+<div class="stat"><div class="big${m.score !== null && m.score < 60 ? " r" : ""}">${m.score === null ? "–" : m.score + "%"}</div><div class="cap">Ownership score: how easily you can get your own data out of the ${m.paid.length} paid tool${m.paid.length === 1 ? "" : "s"} you use.</div>
+${m.paid.length ? `<div class="bar">${Object.entries(m.counts).map(([k, n]) => `<span style="width:${(100 * n) / m.paid.length}%;background:${ACC[k][3]}"></span>`).join("")}</div><div class="acc">${m.paid.map((t) => `<span class="tag ${ACC[t[1]][1]}">${ACC[t[1]][0]}</span><span>${esc(t[0])}</span>`).join("")}</div>` : ""}</div>
+<div class="stat"><div class="big${m.hours && m.hours >= 100 ? " r" : ""}">${m.hours ? m.hours.toLocaleString() + " hrs" : "–"}</div><div class="cap">${m.hours ? `A year spent on your ${esc(r.report)} alone, pulled from ${esc(s.places || "several")} places.` : "Answer the report questions to see your reporting cost."}</div></div>
+<div class="stat"><div class="big">${m.totalPlaces}</div><div class="cap">Places your team's data lives, counting tools, spreadsheets, folders and inboxes.</div></div>
+</div>
+${m.flags.length ? `<section class="card" style="margin-top:16px"><h2>Risk flags</h2><ul class="flags">${m.flags.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></section>` : ""}
+<section class="card" style="margin-top:16px"><h2>What you could ask with your data in one place</h2><p class="hint">Example answers, to show what's possible. Yours would come from your own data.</p><div class="qa">${r.qs.map(([qq, a]) => `<div class="ex"><p class="ask">${esc(qq)}</p><p class="ans">${esc(a)}</p></div>`).join("")}</div></section>
+<section class="card"><h2>One thing to do this week</h2><p style="margin:0">${esc(m.firstStep)}</p></section>
+<section class="cta"><h2>Team Data Hub</h2><p style="font-size:18px;color:#fff;margin:0 0 10px">All your data, in one place you own, connected to your AI.</p><p>We bring your data together from the tools, spreadsheets and folders above, so questions like these get real answers from your own data.</p><p><b style="color:#fff">The Founding Five:</b> this winter we're setting up Team Data Hub free for five teams, in exchange for honest feedback.</p>
+<p style="margin:0">Get your map by email, and reply to it if you'd like to talk about being one of the five.</p>
+${mailBlock()}
+<p class="note">Data access ratings are based on each vendor's public docs as of Dec 2026. Your answers are only used to send your map and follow up with you.</p></section>
+<div class="nav" style="margin-top:16px"><button type="button" class="btn ghost" data-go="-1">Back</button><button type="button" class="link" data-reset="1">Start over</button></div>`;
+}
+function render() {
+  document.getElementById("prog").innerHTML = STEPS.map((_, i) => `<i class="${i <= s.step ? "on" : ""}"></i>`).join("");
+  document.getElementById("steplab").textContent = `Step ${s.step + 1} of ${STEPS.length}: ${STEPS[s.step]}`;
+  app.innerHTML = [stepAbout, stepData, stepTools, stepTogether, results][s.step]();
+}
+function save() {
+  const v = (id) => { const e = document.getElementById(id); return e ? e.value : null; };
+  if (v("league") !== null) s.league = v("league");
+  if (v("team") !== null) s.team = v("team");
+  if (v("other") !== null) s.other = v("other");
+  if (v("email") !== null) contact.email = v("email").trim();
+  if (v("cname") !== null) contact.name = v("cname").trim();
+  const o = document.getElementById("optin"); if (o) contact.optin = o.checked;
+}
+app.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b || b.type === "submit") return; save();
+  if (b.dataset.k) {
+    const k = b.dataset.k, v = b.dataset.v;
+    if (b.dataset.m === "1") { const a = s[k]; const i = a.indexOf(v); const max = +b.dataset.max; if (i > -1) a.splice(i, 1); else if (!max || a.length < max) a.push(v); if (k === "data") Object.keys(s.where).forEach((d) => { if (!a.includes(d)) delete s.where[d]; }); }
+    else s[k] = s[k] === v ? "" : v;
+    render(); return;
+  }
+  if (b.dataset.w) { const d = b.dataset.w, v = b.dataset.v; const a = (s.where[d] = s.where[d] || []); const i = a.indexOf(v); i > -1 ? a.splice(i, 1) : a.push(v); render(); return; }
+  if (b.dataset.go) { s.step = Math.max(0, Math.min(4, s.step + +b.dataset.go)); render(); window.scrollTo({ top: 0 }); return; }
+  if (b.dataset.print) { window.print(); return; }
+  if (b.dataset.sample) {
+    Object.assign(s, { step: 4, org: "Pro team", team: "Example team", league: "NFL (example answers)", area: "Social", data: ["Social performance", "Players' posts", "Sponsor contracts and deliverables", "News and fan conversation"], where: { "Social performance": ["Several tools", "Spreadsheets"], "Players' posts": ["Several tools", "Someone's inbox or head"], "Sponsor contracts and deliverables": ["PDFs and folders", "Spreadsheets"], "News and fan conversation": ["One tool", "Someone's inbox or head"] }, tools: ["Socialie", "PhotoShelter", "WSC Sports", "Sprout Social", "Blinkfire", "Spreadsheets", "Shared drive", "Slack or Teams"], together: ["In a spreadsheet someone builds", "In a deck or report built by hand", "In someone's head"], reenter: "Weekly", places: "4 to 6", time: "A full day", freq: "Weekly", mismatch: "We argue about it", one: "Yes", speed: "Within minutes", stake: ["Leadership loses trust", "We owe make-goods"], ai: "People use free tools on their own" });
+    render(); window.scrollTo({ top: 0 }); return;
+  }
+  if (b.dataset.reset) { s = emptyState(); contact.sent = false; history.replaceState(null, "", location.pathname); render(); window.scrollTo({ top: 0 }); }
+});
+app.addEventListener("submit", async (ev) => {
+  ev.preventDefault(); save();
+  const msg = document.getElementById("mailmsg"), btn = document.getElementById("sendbtn");
+  msg.className = "msg";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) { msg.className = "msg err"; msg.textContent = "Add a valid email first."; return; }
+  btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    const res = await fetch("/api/wheres-your-data", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: contact.email, name: contact.name, optin: contact.optin, website: (document.getElementById("website") || {}).value || "", answers: s }) });
+    if (!res.ok) throw new Error(String(res.status));
+    contact.sent = true; render();
+  } catch (e) {
+    btn.disabled = false; btn.textContent = "Email me my map";
+    msg.className = "msg err"; msg.textContent = "That didn't go through. Try again, or save it as a PDF above and email hello@homefieldlab.com.";
+  }
+});
+// Open a map from an emailed link (#m=...)
+if (location.hash.startsWith("#m=")) { try { s = decodeState(location.hash.slice(3)); } catch (e) { s = emptyState(); } }
+render();
+</script>
+</body>
+</html>
