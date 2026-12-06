@@ -1,25 +1,24 @@
 ---
-import Site from '../layouts/Site.astro';
+import Hf from '../layouts/Hf.astro';
+import '../styles/tools.css';
 ---
-<Site title="Free tools for sports organizations | Homefield Lab" description="Free guides, tools, and AI skills for the people who run sports organizations." current="resources">
-<main>
-  <header class="hero page">
+<Hf title="Free tools for sports organizations | Homefield Lab" description="Free guides, tools and AI skills for the people who run sports organizations." current="tools">
+  <header class="page-head">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><span aria-current="page">Resources</span></nav>
-      <div class="kicker">Resources</div>
+      <span class="label">Free tools</span>
       <h1>Get better at this, for free</h1>
-      <p class="lede">Free guides, tools, and AI skills for the people who run sports organizations. Every guide comes with the pieces to do the work. Use them on your own, or have Homefield do it for you.</p>
+      <p class="sub">Free guides, tools and AI skills for the people who run sports organizations. Every guide comes with the pieces to do the work. Use them on your own, or have Homefield do it for you.</p>
     </div>
   </header>
+
   <section class="band">
     <div class="wrap">
-      <div class="eyebrow">What you get</div>
-      <h2 class="sec-title" style="margin-bottom:22px">One guide, plus the pieces to do the work</h2>
+      <div class="row-head"><h2 class="w">One guide, plus the pieces to do the work</h2></div>
       <div class="fmts">
         <div><span class="pill Guide">Guide</span><p>The how-to. Read it start to finish, or jump to the part you need.</p></div>
         <div><span class="pill Tool">Tool</span><p>A small web app. Open it in your browser, nothing to install.</p></div>
         <div><span class="pill Skill">Skill</span><p>Add it to Claude or ChatGPT once, then ask for the job by name.</p></div>
-        <div><span class="pill Prompts">Prompts</span><p>Copy, paste, and fill in the blanks. Works in any AI chat.</p></div>
+        <div><span class="pill Prompts">Prompts</span><p>Copy, paste and fill in the blanks. Works in any AI chat.</p></div>
         <div><span class="pill Template">Template</span><p>A doc or sheet to copy and make your own.</p></div>
       </div>
       <div class="filters" role="group" aria-label="Filter by area">
@@ -34,27 +33,27 @@ import Site from '../layouts/Site.astro';
       <div data-list="catalog"></div>
     </div>
   </section>
-  <section class="band" style="padding-top:0" id="notify">
+
+  <section class="band soft" id="notify">
     <div class="wrap">
-      <div class="panel">
-        <div class="l">Get each one <span class="scr">the day</span> it launches</div>
-        <p>One email when a new guide is ready. No sales calls unless you ask for one.</p>
-        <form class="lead" novalidate>
-          <input type="email" placeholder="you@team.com" autocomplete="email" aria-label="Work email">
-          <button class="btn" type="submit">Send them to me</button>
-          <div class="ok" hidden>Thanks. Your email app should open with the request ready to send.</div>
-        </form>
+      <span class="label">New free tools</span>
+      <h2 style="font-size:clamp(30px,4vw,44px);line-height:1.1;margin-top:14px">Get each one the day it launches</h2>
+      <p style="margin-top:12px;font-size:18px;color:var(--body)">One email when a new guide is ready. No sales calls unless you ask for one.</p>
+      <form class="lead signup" novalidate>
+        <input type="email" placeholder="you@team.com" autocomplete="email" aria-label="Work email">
+        <button class="btn" type="submit">Send them to me</button>
+        <div class="ok" hidden>Thanks. Your email app should open with the request ready to send.</div>
+      </form>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="nexts">
+        <a href="/work-with-us"><div><span class="label">Have Homefield do it</span><div class="t">Work with us</div><p>We run the guide for you, with an outside view and your own data.</p></div><span class="box-arrow" aria-hidden="true">→</span></a>
+        <a href="/writing"><div><span class="label">Keep reading</span><div class="t">The playbooks</div><p>How we think about tools, data and AI in sports.</p></div><span class="box-arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
-  <section class="band alt">
-    <div class="wrap">
-      <div class="eyebrow">Where to next</div>
-      <div class="next" style="margin-top:14px">
-        <a href="/services"><div class="k">Have Homefield do it</div><div class="t">Start with a Social Tech Audit</div><p>We run the guide for you, with an outside view and your own data.</p></a>
-        <a href="/"><div class="k">Back to the start</div><div class="t">How Homefield thinks about it</div><p>The outcome gap, closing it, and rent or own.</p></a>
-      </div>
-    </div>
-  </section>
-</main>
-</Site>
+  <script is:inline src="/site.js" defer></script>
+</Hf>

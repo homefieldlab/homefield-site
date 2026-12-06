@@ -3,7 +3,7 @@
   var items=[
     {k:'Guide',t:'How to audit your social tech stack and find what to cut',d:'Find what your stack really costs, run the landlord test, and pick the first thing worth building.',href:'/resources/audit-your-social-tech-stack',foot:'Get the guide →'},
     {k:'Skill',t:'Roster social check',d:'Give it your roster. Get each athlete’s real accounts, the fakes flagged, and what changed since last time.',href:'/resources/keep-roster-accounts-straight',foot:'Get the free skill →'},
-    {k:'Note',t:'The hidden cost of sports SaaS',d:'SaaS is cheap to start and quietly expensive to live in. Why the build-versus-buy math flipped.',href:'/field-notes/hidden-cost-of-sports-saas',foot:'Read the article →'},
+    {k:'Note',t:'The hidden cost of sports SaaS',d:'SaaS is cheap to start and quietly expensive to live in. Why the build-versus-buy math flipped.',href:'/writing/hidden-cost-of-sports-saas',foot:'Read the article →'},
     {k:'Guide',t:'Plan your season',d:'Every date that matters this season in one place, with a calendar builder and seasonal kits.',soon:true,foot:'Free guide'},
     {k:'Guide',t:'Run sponsor recaps that hold up',d:'Know what you owe each partner, and show what you delivered.',soon:true,foot:'Free guide'}
   ];

@@ -1,7 +1,7 @@
 ---
 // Free guide page (template). The landing page sends people here after they sign up.
-import Site from '../../../layouts/Site.astro';
-import '../../../styles/guide.css';
+import Hf from '../../../layouts/Hf.astro';
+import '../../../styles/tools.css';
 
 const toc = [
   { id: 'inside', label: "What's inside" },
@@ -14,19 +14,18 @@ const toc = [
 ];
 const zip = '/downloads/roster-social-check.zip';
 ---
-<Site
+<Hf
   title="Guide: Keep your roster's accounts straight | Homefield Lab"
   description="Set up and run the roster social check skill in Claude or ChatGPT: match your roster to every athlete's real accounts, flag the fakes, and build game-day tag lists."
-  current="resources"
+  current="tools"
+  noindex
 >
-<Fragment slot="head"><meta name="robots" content="noindex"></Fragment>
-<main>
-  <header class="hero page">
+  <header class="page-head">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/resources">Free tools</a><span class="sep">/</span><a href="/resources/keep-roster-accounts-straight">Roster accounts</a></nav>
-      <div class="kicker">Free guide</div>
+      <span class="label">Free guide</span>
       <h1>Keep your roster's accounts straight</h1>
-      <p class="lede">Match your current roster to every athlete's real accounts, catch the fakes and the changes, and build tag lists you can paste on game day.</p>
+      <p class="sub">Match your current roster to every athlete's real accounts, catch the fakes and the changes, and build tag lists you can paste on game day.</p>
       <div class="chips-meta"><span>1 AI skill + a roster template</span><span>Quick start: about 10 minutes</span><span>Deep dive: 30 to 45 minutes</span></div>
     </div>
   </header>
@@ -38,7 +37,7 @@ const zip = '/downloads/roster-social-check.zip';
         {toc.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}
         <div class="help">
           <p>Want this running every night, with real follower counts?</p>
-          <a href="/services">See how Homefield can help →</a>
+          <a href="/work-with-us">See how Homefield can help →</a>
         </div>
       </nav>
 
@@ -130,7 +129,7 @@ const zip = '/downloads/roster-social-check.zip';
         <section id="extras">
           <h2>The extras</h2>
           <p>After the quick view, the skill offers these. Ask for any of them by name, or say "the full run" to get them all at once.</p>
-          <div class="tablewrap g">
+          <div class="tbl wide">
             <table>
               <thead><tr><th>Extra</th><th>What you get</th></tr></thead>
               <tbody>
@@ -148,7 +147,7 @@ const zip = '/downloads/roster-social-check.zip';
         <section id="own">
           <h2>Make it your own</h2>
           <p>The skill works out of the box, but it gets better when you tell it how your team works.</p>
-          <div class="tablewrap g">
+          <div class="tbl wide">
             <table>
               <thead><tr><th>What</th><th>How to customize</th></tr></thead>
               <tbody>
@@ -175,14 +174,14 @@ const zip = '/downloads/roster-social-check.zip';
         </section>
 
         <section id="more">
-          <div class="panel" style="margin-top:8px">
-            <div class="l">Need <span class="scr">more?</span></div>
+          <div class="gcta">
+            <h2>Need more?</h2>
             <p>Nightly follower tracking, alerts when a handle changes, or something custom for your roster. Homefield can build it for you, and you'll own it.</p>
-            <a class="btn" href="/services">See how we work</a>
+            <a class="btn light" href="/work-with-us">See how we work</a>
           </div>
         </section>
       </div>
     </div>
   </section>
-</main>
-</Site>
+  <script is:inline src="/site.js" defer></script>
+</Hf>

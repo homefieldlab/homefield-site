@@ -1,29 +1,33 @@
 ---
 // Free guide landing page (template). Copy this file for the next guide and swap the content.
-import Site from '../../layouts/Site.astro';
-import '../../styles/guide.css';
+import Hf from '../../layouts/Hf.astro';
+import '../../styles/tools.css';
 
 const guideHref = '/resources/keep-roster-accounts-straight/guide';
+const faqs = [
+  ['Is this really free?', "Yes. The guide and the skill are free to use and share with your team. If you ever want something bigger, like nightly follower tracking or alerts when a handle changes, that's the kind of thing Homefield builds."],
+  ['Why do you ask for my email?', 'So we can send you the guide and let you know when new free tools come out. One email per launch, and you can unsubscribe any time.'],
+  ['What do I need to use it?', 'A Claude or ChatGPT account where you can add skills. On a company workspace, an admin may need to turn skills on first. Running it automatically on a schedule needs a paid plan.'],
+  ["Does it log in to athletes' accounts or contact anyone?", "No. It only looks at public accounts and official roster pages. It never messages, follows or contacts athletes, and it doesn't collect personal details."],
+  ['How accurate is it?', "It's strict on purpose. A handle only counts as confirmed when an official page or another confirmed account links to it. Anything less gets flagged for a quick check by hand, and the guide shows you the fastest way to do that."],
+];
 ---
-<Site
+<Hf
   title="Keep your roster's accounts straight: free guide and AI skill | Homefield Lab"
   description="A free guide and AI skill for sports social teams: match your roster to every athlete's real accounts, flag the fakes, and get tag lists you can paste on game day."
-  current="resources"
+  current="tools"
 >
-<main>
-  <header class="hero page kit">
-    <div class="wrap">
+  <header class="page-head">
+    <div class="wrap kit">
       <div>
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/resources">Free tools</a><span class="sep">/</span><a href="/resources#athletes">Athletes</a></nav>
-        <div class="kicker">Free guide + AI skill</div>
+        <span class="label">Free guide + AI skill</span>
         <h1>Keep your roster's accounts straight</h1>
-        <p class="lede">Stop checking every athlete's Instagram by hand before the season starts. Give the skill your team, and it matches the current roster to each athlete's real accounts, flags the fakes and the changes, and hands you tag lists you can paste on game day.</p>
-        <div class="actions" style="margin-top:28px">
-          <button class="btn" type="button" data-gate>Get the free guide</button>
-        </div>
+        <p class="sub">Stop checking every athlete's Instagram by hand before the season starts. Give the skill your team, and it matches the current roster to each athlete's real accounts, flags the fakes and the changes, and hands you tag lists you can paste on game day.</p>
+        <div class="actions"><button class="btn" type="button" data-gate>Get the free guide</button></div>
         <div class="kit-meta">Works in Claude and ChatGPT · No coding · Quick start in about 10 minutes</div>
       </div>
-      <div class="cover" aria-label="Sample of what the skill produces">
+      <div class="sample" aria-label="Sample of what the skill produces">
         <div class="ch"><div class="ct">Roster social check</div><div class="cs">Sample output, made-up names</div></div>
         <table>
           <tbody>
@@ -31,7 +35,7 @@ const guideHref = '/resources/keep-roster-accounts-straight/guide';
             <tr><td>#11 J. Carter</td><td class="h">@jcarter_11</td><td><span class="conf ok">Confirmed</span></td></tr>
             <tr><td>#23 D. Okafor</td><td class="h">@dokafor</td><td><span class="conf maybe">Check by hand</span></td></tr>
             <tr><td>#30 T. Lindqvist</td><td class="h">@tlindqvist30</td><td><span class="conf ok">Likely</span></td></tr>
-            <tr><td>#41 S. Patel</td><td class="h">@spatel41_</td><td><span class="conf no">Impostor flagged</span></td></tr>
+            <tr><td>#41 S. Patel</td><td class="h">@spatel41_</td><td><span class="conf no">Impostor</span></td></tr>
           </tbody>
         </table>
         <div class="cf"><b>Headline:</b> 11 of 14 players are ready to tag on Instagram. 3 need a quick check, and there's an impostor posing as your closer.</div>
@@ -41,51 +45,40 @@ const guideHref = '/resources/keep-roster-accounts-straight/guide';
 
   <section class="band">
     <div class="wrap">
-      <div class="eyebrow">Why it's different</div>
-      <h2 class="sec-title" style="margin-bottom:24px">Built for how sports teams actually post</h2>
-      <div class="feats">
-        <div class="feat"><h3>Works where you already are</h3><p>Claude or ChatGPT. Upload one file and you're set. Nothing to install and no code.</p></div>
-        <div class="feat"><h3>Accuracy first</h3><p>Every handle gets a confidence level. If it can't confirm one, it leaves the cell blank and tells you why.</p></div>
-        <div class="feat"><h3>Starts from your sheet</h3><p>Hand it last season's list and it focuses on what changed: new players, departures, and handles that moved.</p></div>
-        <div class="feat"><h3>Ready for game day</h3><p>Tag lists split by platform, so nobody pastes an Instagram handle into a post on X.</p></div>
+      <div class="sec-head"><h2>Built for how sports teams actually post</h2></div>
+      <div class="perks">
+        <div class="perk"><h3>Works where you already are</h3><p>Claude or ChatGPT. Upload one file and you're set. Nothing to install and no code.</p></div>
+        <div class="perk"><h3>Accuracy first</h3><p>Every handle gets a confidence level. If it can't confirm one, it leaves the cell blank and tells you why.</p></div>
+        <div class="perk"><h3>Starts from your sheet</h3><p>Hand it last season's list and it focuses on what changed: new players, departures, and handles that moved.</p></div>
+        <div class="perk"><h3>Ready for game day</h3><p>Tag lists split by platform, so nobody pastes an Instagram handle into a post on X.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="band dark">
+  <section class="band navy">
     <div class="wrap">
-      <div class="eyebrow">What's inside</div>
-      <h2 class="sec-title">From roster page to tag list in one run</h2>
+      <div class="sec-head"><h2>From roster page to tag list in one run</h2></div>
       <div class="flow">
-        <div><div class="n">1. Roster</div><h3>Pull the current roster</h3><p>From the official team or school page, with each athlete's status, and the season checked so you're not working from last year's list.</p></div>
-        <div><div class="n">2. Accounts</div><h3>Match the real accounts</h3><p>Instagram, TikTok, X and YouTube, each with a confidence level, plus the fakes and look-alikes it rejected.</p></div>
-        <div><div class="n">3. Output</div><h3>Get what you'll use</h3><p>A clean roster sheet, a one-minute summary of what to fix, and extras like tag lists and an impostor report.</p></div>
+        <div><span class="n">1</span><h3>Pull the roster</h3><p>From the official team or school page, with each athlete's status, and the season checked so you're not working from last year's list.</p></div>
+        <div><span class="n">2</span><h3>Match the accounts</h3><p>Instagram, TikTok, X and YouTube, each with a confidence level, plus the fakes and look-alikes it rejected.</p></div>
+        <div><span class="n">3</span><h3>Get what you'll use</h3><p>A clean roster sheet, a one-minute summary of what to fix, and extras like tag lists and an impostor report.</p></div>
       </div>
-      <div class="actions" style="margin-top:30px"><button class="btn" type="button" data-gate>Get the free guide</button></div>
+      <div class="actions" style="margin-top:40px"><button class="btn light" type="button" data-gate>Get the free guide</button></div>
     </div>
   </section>
 
   <section class="band">
-    <div class="wrap">
-      <div class="eyebrow">Questions</div>
-      <h2 class="sec-title" style="margin-bottom:12px">Good to know</h2>
-      <div class="faq">
-        <details><summary>Is this really free?</summary><p>Yes. The guide and the skill are free to use and share with your team. If you ever want something bigger, like nightly follower tracking or alerts when a handle changes, that's the kind of thing Homefield builds.</p></details>
-        <details><summary>Why do you ask for my email?</summary><p>So we can send you the guide and let you know when new free tools come out. One email per launch, and you can unsubscribe any time.</p></details>
-        <details><summary>What do I need to use it?</summary><p>A Claude or ChatGPT account where you can add skills. On a company workspace, an admin may need to turn skills on first. Running it automatically on a schedule needs a paid plan.</p></details>
-        <details><summary>Does it log in to athletes' accounts or contact anyone?</summary><p>No. It only looks at public accounts and official roster pages. It never messages, follows or contacts athletes, and it doesn't collect personal details.</p></details>
-        <details><summary>How accurate is it?</summary><p>It's strict on purpose. A handle only counts as confirmed when an official page or another confirmed account links to it. Anything less gets flagged for a quick check by hand, and the guide shows you the fastest way to do that.</p></details>
-      </div>
+    <div class="wrap narrow">
+      <div class="sec-head"><h2>Good to know</h2></div>
+      {faqs.map(([q, a]) => <details class="q"><summary>{q}</summary><p>{a}</p></details>)}
     </div>
   </section>
 
-  <section class="band" style="padding-top:0">
-    <div class="wrap">
-      <div class="panel">
-        <div class="l">Keep your roster's accounts <span class="scr">straight</span></div>
-        <p>The free guide and AI skill for sports social teams.</p>
-        <button class="btn" type="button" data-gate>Get the free guide</button>
-      </div>
+  <section class="art-cta">
+    <div class="in">
+      <h2>Keep your roster's accounts straight</h2>
+      <p>The free guide and AI skill for sports social teams.</p>
+      <button class="btn light" type="button" data-gate>Get the free guide</button>
     </div>
   </section>
 
@@ -98,9 +91,9 @@ const guideHref = '/resources/keep-roster-accounts-straight/guide';
         <label for="gate-email">Work email</label>
         <input id="gate-email" type="email" autocomplete="email" placeholder="you@team.com" required>
         <button class="btn" type="submit">Get the guide</button>
-        <div class="fine">One email when new free tools launch. No sales calls unless you ask for one.</div>
+        <div class="gfine">One email when new free tools launch. No sales calls unless you ask for one.</div>
       </form>
     </div>
   </dialog>
-</main>
-</Site>
+  <script is:inline src="/site.js" defer></script>
+</Hf>

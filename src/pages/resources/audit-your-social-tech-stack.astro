@@ -1,46 +1,45 @@
 ---
-import Site from '../../layouts/Site.astro';
+import Hf from '../../layouts/Hf.astro';
+import '../../styles/tools.css';
 ---
-<Site title="How to audit your social tech stack and find what to cut | Homefield Lab" description="Find what your stack really costs, run the landlord test on every tool, and pick the one thing worth building first." current="resources">
-<main>
-  <header class="hero page">
+<Hf title="How to audit your social tech stack and find what to cut | Homefield Lab" description="Find what your stack really costs, run the landlord test on every tool, and pick the one thing worth building first." current="tools">
+  <header class="page-head">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/resources">Resources</a><span class="sep">/</span><a href="/resources">Guides</a></nav>
-      <div class="kicker">Free guide</div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/resources">Free tools</a><span class="sep">/</span><a href="/resources#operations">Operations</a></nav>
+      <span class="label">Free guide</span>
       <h1>How to audit your social tech stack and find what to cut</h1>
-      <p class="lede">Find what your stack really costs, run the landlord test on every tool, and pick the one thing worth building first.</p>
+      <p class="sub">Find what your stack really costs, run the landlord test on every tool, and pick the one thing worth building first.</p>
     </div>
   </header>
+
   <section class="band">
     <div class="wrap res">
       <div class="body">
         <h2>What you'll walk away with</h2>
         <ol>
           <li>The true annual and monthly cost of your social stack, hidden costs included</li>
-          <li>A keep, cut, renegotiate, or own call on every tool</li>
+          <li>A keep, cut, renegotiate or own call on every tool</li>
           <li>The first thing to build, and what not building it costs you each year</li>
         </ol>
         <h2>What's inside</h2>
         <p>Seven steps, from listing every tool to writing your first build as one sentence with a dollar figure attached. Each step has a worksheet. A fictional team runs the whole thing start to finish so you can see the math.</p>
         <h2>A look at Step 2</h2>
         <p>For one in-season week, everyone logs each time they move information by hand. Here's one person's week from the worked example:</p>
-        <div class="excerpt">
-          <div class="tablewrap">
-            <table>
-              <thead><tr><th>Task</th><th>Minutes</th></tr></thead>
-              <tbody>
-                <tr><td>Rebuilt the weekly reach report for leadership</td><td>90</td></tr>
-                <tr><td>Pulled post-by-post numbers for a sponsor recap</td><td>120</td></tr>
-                <tr><td>Screenshotted top fan comments for the leadership update</td><td>45</td></tr>
-                <tr><td>Renamed and re-uploaded game photos</td><td>40</td></tr>
-                <tr><td><strong>Week total, all tasks</strong></td><td><strong>435</strong></td></tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="excerpt tbl">
+          <table>
+            <thead><tr><th>Task</th><th>Minutes</th></tr></thead>
+            <tbody>
+              <tr><td>Rebuilt the weekly reach report for leadership</td><td>90</td></tr>
+              <tr><td>Pulled post-by-post numbers for a sponsor recap</td><td>120</td></tr>
+              <tr><td>Screenshotted top fan comments for the leadership update</td><td>45</td></tr>
+              <tr><td>Renamed and re-uploaded game photos</td><td>40</td></tr>
+              <tr><td><strong>Week total, all tasks</strong></td><td><strong>435</strong></td></tr>
+            </tbody>
+          </table>
         </div>
         <p>That's over seven hours a week for one person, before anyone opens an invoice.</p>
       </div>
-      <aside class="side">
+      <aside>
         <div class="gate">
           <div class="gt">Get the full guide</div>
           <p>Worksheets included. We'll email it to you.</p>
@@ -54,22 +53,17 @@ import Site from '../../layouts/Site.astro';
         <div class="who">
           <div class="n">Written by Kristin Adams</div>
           <p>Former Head of Social at the UFC. Founded Socialie and sold it in 2023. Now runs Homefield Lab.</p>
-          <p style="margin-top:10px"><a class="textlink" href="/services">Or have Homefield do it for you →</a></p>
+          <p><a href="/work-with-us">Or have Homefield do it for you →</a></p>
         </div>
       </aside>
     </div>
   </section>
-  <section class="band alt">
+
+  <section class="band soft">
     <div class="wrap">
-      <div class="head-row">
-        <div>
-          <div class="eyebrow">Keep going</div>
-          <h2 class="sec-title">More resources</h2>
-        </div>
-        <a class="back" href="/resources" style="margin-bottom:0">← Back to Resources</a>
-      </div>
+      <div class="row-head"><h2 class="w">More free tools</h2><a class="more" href="/resources">See them all →</a></div>
       <div class="cards" data-list="more"></div>
     </div>
   </section>
-</main>
-</Site>
+  <script is:inline src="/site.js" defer></script>
+</Hf>
