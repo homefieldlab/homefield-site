@@ -107,7 +107,8 @@ async function sendMap(email, s, m, optin, name) {
       hours: m.hours === null ? "Not enough answers" : `${m.hours.toLocaleString("en-US")} hours a year, about ${m.weeks} work weeks`,
       report_name: m.role.report,
       places: m.totalPlaces,
-      flag_1: flag(0),
+      // flag_1 is required in Loops; flag_2 and flag_3 are optional, so "" is fine there.
+      flag_1: m.flags[0] || "Nothing big stood out. Your data is in better shape than most.",
       flag_2: flag(1),
       flag_3: flag(2),
       first_step: m.firstStep,
