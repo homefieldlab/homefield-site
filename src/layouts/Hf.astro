@@ -69,7 +69,8 @@ const right = [
     </div>
     <div class="foot-base">
       <a class="pennant" href="/" aria-label="Homefield home">
-        {Array.from({ length: 80 }, (_, i) => <span style={`--i:${i}`} aria-hidden="true"></span>)}
+        <img src="/logo2-white.png" alt="" width="420" height="210">
+        <canvas aria-hidden="true"></canvas>
       </a>
       <div class="cols">
         <div><p class="label">Homefield</p><a href="/work-with-us">Work with us</a><a href="/team">Team</a><a href="/work-with-us#contact">Contact</a></div>
@@ -80,5 +81,38 @@ const right = [
     <p class="fine">Homefield Lab · Philadelphia · © 2026</p>
   </div>
 </footer>
+<script>
+  // Footer pennant: redraw the logo one pixel column at a time with a wave that grows from the pole to the tip.
+  const link = document.querySelector<HTMLAnchorElement>('.pennant');
+  const canvas = link?.querySelector('canvas');
+  const img = link?.querySelector('img');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (link && canvas && img && !still) {
+    const ctx = canvas.getContext('2d');
+    let visible = false, w = 0, h = 0, pad = 0, dpr = 1;
+    const size = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = link.clientWidth; h = link.clientHeight; pad = Math.round(h * 0.08);
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round((h + pad * 2) * dpr);
+      canvas.style.top = `${-pad}px`; canvas.style.height = `${h + pad * 2}px`;
+    };
+    const draw = (t: number) => {
+      if (!ctx) return;
+      const W = canvas.width, H = h * dpr, P = pad * dpr, amp = h * 0.05 * dpr;
+      const sw = img.naturalWidth, sh = img.naturalHeight;
+      ctx.clearRect(0, 0, W, canvas.height);
+      for (let x = 0; x < W; x++) {
+        const f = x / W;                                   // 0 at the pole, 1 at the tip
+        const y = Math.sin(f * 5.2 - t * 0.0026) * amp * f + Math.sin(t * 0.0007) * amp * 0.35 * f;
+        ctx.drawImage(img, f * sw, 0, sw / W + 0.5, sh, x, P + y, 1, H);
+      }
+    };
+    const loop = (t: number) => { if (visible) draw(t); requestAnimationFrame(loop); };
+    const start = () => { size(); link.classList.add('live'); requestAnimationFrame(loop); };
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(link);
+    new ResizeObserver(size).observe(link);
+    img.complete ? start() : img.addEventListener('load', start, { once: true });
+  }
+</script>
 </body>
 </html>
