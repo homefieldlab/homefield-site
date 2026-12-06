@@ -1,0 +1,11 @@
+---
+import { team } from '../lib/team';
+---
+<div class="people">
+  {team.map((p) => (
+    <div class="person">
+      {p.photo ? <img src={p.photo} alt={p.name} style="height:240px;width:100%;object-fit:cover" /> : <div class="photo" role="img" aria-label={`Photo of ${p.name} goes here`}>[Photo]</div>}
+      <div class="in"><p class="nm">{p.name}</p><p class="rl">{p.role}</p><p>{p.bio}</p></div>
+    </div>
+  ))}
+</div>

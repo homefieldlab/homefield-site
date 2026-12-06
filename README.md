@@ -6,21 +6,25 @@ The Homefield Lab website, built with [Astro](https://astro.build) and deployed 
 
 | What | Where |
 | --- | --- |
-| Pages (home, how we work, field notes, resources) | `src/pages/` |
-| Shared header, footer and page shell | `src/components/`, `src/layouts/Base.astro` |
-| Brand fonts, colors and base styles | `src/styles/global.css` |
+| Pages (home, playbooks, work with us, team, resources) | `src/pages/` |
+| Shared header, footer and page shell | `src/layouts/Hf.astro` (new pages), `src/layouts/Site.astro` (free tool pages) |
+| Brand fonts, colors and base styles | `src/styles/hf.css` |
 | Styles for Field Notes and Resources | `src/styles/content.css` |
-| Field Notes (one Markdown file each) | `src/content/field-notes/` |
+| Playbooks, essays and notes (one Markdown file each) | `src/content/writing/` |
 | Resources (one Markdown file each) | `src/content/resources/` |
 | Images, fonts, favicons, old standalone pages | `public/` |
 
-## Add a Field Note
+## Add a playbook, essay or note
 
-1. Copy `src/content/field-notes/hidden-cost-of-sports-saas.md` and rename it. The file name becomes the URL: `my-note.md` is published at `/field-notes/my-note`.
-2. Edit the details at the top (title, summary, tag, date) and write the note below the `---` line.
-3. Push. It shows up on `/field-notes`, newest first.
+1. Copy any file in `src/content/writing/` and rename it. The file name becomes the URL: `my-piece.md` is published at `/writing/my-piece`.
+2. Edit the details at the top (title, summary, kind, pillar, date) and write the piece below the `---` line.
+3. Push. It shows up on the homepage and `/writing`, newest first.
 
-Set `draft: true` at the top to keep a note off the live site while you work on it.
+- `draft: true` keeps a piece off the live site. Drafts still show on preview links, marked Draft, so you can review layouts while writing.
+- `featured: true` puts a piece in the big navy block on the homepage.
+- `series: "Product practice for sports"` adds it to that series. The series row appears on the homepage once it has three pieces.
+
+Homepage questions live in `src/lib/faqs.ts`, and the team in `src/lib/team.ts`.
 
 ## Add a Resource
 

@@ -1,17 +1,15 @@
 ---
 title: "The hidden cost of sports SaaS"
-description: "Software-as-a-service is cheap to start and quietly expensive to live in. A Field Note from Homefield Lab founder Kristin Adams on the real cost of the rented sports tech stack, and why the build-vs-buy math just flipped."
-summary: "Software-as-a-service is cheap to start and quietly expensive to live in. The real cost of the rented sports tech stack, and why the build-versus-buy math just flipped."
-tag: "The build-vs-buy shift"
+description: "Software-as-a-service is cheap to start and quietly expensive to live in. Kristin Adams on the real cost of the rented sports tech stack, and why the build-vs-buy math just flipped."
+summary: "SaaS is cheap to start and quietly expensive to live in. The real cost of the rented sports tech stack, and why the math just changed."
+kind: "Essay"
+pillar: "The shift"
 date: 2026-07-03
-ogTitle: "The hidden cost of sports SaaS"
-ogDescription: "SaaS is cheap to start and quietly expensive to live in. The real cost of the rented sports tech stack, and why the math just changed."
 cta:
-  eyebrow: "See it for yourself"
-  heading: "Start with a Social Tech Audit"
-  body: "A focused look at what your rented stack is actually costing you, and where owning it would pay. A one-time fee, credited toward whatever we build together."
-  label: "Start with an audit"
-  href: "mailto:hello@homefieldlab.com?subject=Social%20Tech%20Audit"
+  heading: "Want to know what your stack really costs?"
+  body: "We help sports organizations see where they're renting what they could own, and build the piece that's missing."
+  label: "Work with us"
+  href: "/work-with-us"
 ---
 
 I built a sports SaaS company. I know exactly how good the pitch is, because I used to give it. Buy the tool, skip the build, go live in weeks, let someone else handle the maintenance. For a lot of teams and leagues, that was, and still is, the right call. So this is not an argument that software-as-a-service is bad. It is an argument that the price on the invoice is not the price you pay.

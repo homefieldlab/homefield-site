@@ -1,0 +1,82 @@
+---
+// Layout for the Dec 2026 site: bright pages, navy boards, centered pennant nav, First Round style footer.
+import '../styles/hf.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  current?: string; // 'writing' | 'tools' | 'work' | 'team' marks that nav link as current
+  noindex?: boolean;
+}
+const { title, description, ogType = 'website', current = '', noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const left = [
+  { id: 'writing', href: '/writing', label: 'Playbooks' },
+  { id: 'tools', href: '/resources', label: 'Free tools' },
+  { id: 'work', href: '/work-with-us', label: 'Work with us' },
+];
+const right = [
+  { id: 'newsletter', href: '/#newsletter', label: 'Newsletter' },
+  { id: 'team', href: '/team', label: 'Team' },
+  { id: 'contact', href: '/work-with-us#contact', label: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+{description && <meta name="description" content={description}>}
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<meta property="og:title" content={title}>
+{description && <meta property="og:description" content={description}>}
+<meta property="og:type" content={ogType}>
+<meta property="og:url" content={canonical}>
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/Fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<slot name="head" />
+</head>
+<body>
+<header class="hf-head">
+  <nav class="hf-nav wrap" aria-label="Main">
+    {left.map((l) => <a href={l.href} aria-current={current === l.id ? 'page' : undefined}>{l.label}</a>)}
+    <a class="hf-brand" href="/" aria-label="Homefield home"><img src="/logo2.png" alt="Homefield" width="124" height="62"></a>
+    {right.map((l) => <a href={l.href} aria-current={current === l.id ? 'page' : undefined}>{l.label}</a>)}
+  </nav>
+</header>
+
+<main>
+<slot />
+</main>
+
+<footer class="hf-foot">
+  <div class="wrap" style="max-width:1376px">
+    <div class="paths">
+      <a class="path" href="/resources">
+        <div><p class="label">Free tools</p><p class="big">Not ready for a build yet?</p><p>Start with the free guides and skills. They work on the tools you already have.</p></div>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+      <a class="path" href="/#newsletter">
+        <div><p class="label">Newsletter</p><p class="big">Want the next playbook first?</p><p>One useful email when there's something worth sending.</p></div>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="foot-base">
+      <p class="wordmark" aria-hidden="true">Home<br>field</p>
+      <div class="cols">
+        <div><p class="label">Homefield</p><a href="/work-with-us">Work with us</a><a href="/team">Team</a><a href="/work-with-us#contact">Contact</a></div>
+        <div><p class="label">Read</p><a href="/writing">Playbooks</a><a href="/resources">Free tools</a><a href="/#newsletter">Newsletter</a></div>
+        <div><p class="label">Social</p><a href="[LINKEDIN URL]">LinkedIn</a></div>
+      </div>
+    </div>
+    <p class="fine">Homefield Lab · Philadelphia · © 2026</p>
+  </div>
+</footer>
+</body>
+</html>

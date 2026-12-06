@@ -1,0 +1,62 @@
+---
+import Hf from '../layouts/Hf.astro';
+const offers = [
+  { n: 1, t: 'Train your team', who: 'For one department getting started', d: 'Hands-on working sessions that get a team using AI on its real work, taught the way product teams think. Everyone leaves with tools set up for how they operate, not a slide deck.' },
+  { n: 2, t: 'Build software for one', who: 'For a specific problem your tools leave behind', d: "Custom software that solves your exact problem. We start with the problem, scope the smallest version that solves it, build it in weeks and test it with the people who'll use it." },
+  { n: 3, t: 'Roll it out', who: 'For organization-wide change', d: 'Training, tools and a plan across departments, so AI changes how the whole organization works instead of living in one team.' },
+  { n: 4, t: 'Keep it growing', who: 'After the first build', d: 'A monthly retainer keeps what we built running through the season and grows it into the next part of the business.' },
+];
+const steps = [
+  ['Talk', 'A conversation about where the work falls through. We tell you honestly whether we can help.'],
+  ['Start small', 'A training session or a first build, scoped so you see real results before anything bigger.'],
+  ['Build and test', 'People define the problem and make the calls. AI helps us build faster. You see working software early.'],
+  ['Own it', 'The code and the data are yours, with no license to renew. We hand over everything your team needs.'],
+];
+---
+<Hf title="Work with us | Homefield" description="Training, custom software and AI rollouts for sports organizations. Start small, build what fits, and own what you build." current="work">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="label">Work with us</p>
+      <h1 style="margin-top:14px">When doing it yourself stops making sense, we do it with you</h1>
+      <p class="sub">Our playbooks and tools are free. When the problem is bigger, or you want change across the organization, we train your team, build custom software and lead the rollout.</p>
+    </div>
+  </header>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="offers" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        {offers.map((o) => (
+          <div class="offer" style="background:var(--navy)">
+            <span class="n">{o.n}</span>
+            <h3>{o.t}</h3>
+            <p style="color:var(--sky);font-size:15px">{o.who}</p>
+            <p>{o.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap narrow">
+      <div class="sec-head"><h2>How a project goes</h2><p>AI is the tool. People run the show.</p></div>
+      <div style="border-top:2px solid var(--deep)">
+        {steps.map(([t, d]) => (
+          <div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line2)">
+            <p class="w" style="flex:0 0 200px;font-size:18px;font-weight:500;letter-spacing:.1em;color:var(--deep)">{t}</p>
+            <p style="flex:1 1 420px;font-size:17px;line-height:26px;color:var(--body)">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap narrow" style="text-align:center">
+      <p class="label">Contact</p>
+      <h2 style="font-size:clamp(32px,4vw,44px);line-height:1.1;margin-top:14px">Start with one conversation</h2>
+      <p style="margin:16px auto 30px;max-width:560px;font-size:18px;line-height:28px;color:var(--body)">Tell us where the work falls through. We'll tell you honestly whether a build makes sense.</p>
+      <a class="btn" href="mailto:hello@homefieldlab.com?subject=Working%20with%20Homefield">Email hello@homefieldlab.com</a>
+    </div>
+  </section>
+</Hf>

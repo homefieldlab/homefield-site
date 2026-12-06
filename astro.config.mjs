@@ -9,7 +9,11 @@ export default defineConfig({
   trailingSlash: 'never',
   // The old How we work page now lives on Services.
   redirects: {
-    '/how-we-work': '/services',
+    '/how-we-work': '/work-with-us',
+    '/services': '/work-with-us',
+    '/about': '/team',
+    '/field-notes': '/writing',
+    '/field-notes/hidden-cost-of-sports-saas': '/writing/hidden-cost-of-sports-saas',
     // The skill's README points here.
     '/skills/roster-social-check': '/resources/keep-roster-accounts-straight/guide',
   },

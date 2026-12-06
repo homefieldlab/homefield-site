@@ -1,124 +1,185 @@
 ---
-import Site from '../layouts/Site.astro';
+import Hf from '../layouts/Hf.astro';
+import { getWriting, metaLine } from '../lib/writing';
+import { faqs } from '../lib/faqs';
+import People from '../components/People.astro';
+
+const writing = await getWriting();
+const featured = writing.find((p) => p.data.featured) ?? writing[0];
+const rest = writing.filter((p) => p !== featured).slice(0, 3);
+
+// A series shows once it has at least three pieces.
+const seriesName = 'Product practice for sports';
+const series = writing.filter((p) => p.data.series === seriesName).slice(0, 4);
+const showSeries = series.length >= 3;
+
+const writeRows = writing.slice(0, 3);
 ---
-<Site title="Homefield Lab: own your home field" description="Homefield Lab helps sports organizations find the gaps their tools leave behind, close them with AI, and own what they build." current="">
-<main>
-  <header class="hero">
+<Hf
+  title="Homefield | AI and custom software for the business of sports"
+  description="AI is changing how sports is run. Homefield writes the playbooks for working with AI in sports, gives away the tools, and builds custom software for the organizations ready to go further."
+>
+  <section class="hero wrap">
+    <h1>AI is changing how sports is run. We help you lead the change.</h1>
+    <p class="sub">We were there when social media changed sports. Now we write the playbooks for working with AI, give away the tools, and build custom software for the organizations ready to go further.</p>
+    <div class="actions">
+      <a class="btn" href="/writing">Read the playbooks</a>
+      <a class="btn line" href="/work-with-us">Work with us</a>
+    </div>
+  </section>
+
+  {featured && (
+    <section class="wrap" style="padding-bottom:clamp(56px,7vw,88px)">
+      <div class="feat-grid">
+        <a class="feat" href={`/writing/${featured.id}`}>
+          <div>
+            <p class="label">{metaLine(featured)}{featured.data.draft && ' · Draft'}</p>
+            <h3>{featured.data.title}</h3>
+            <p>{featured.data.summary}</p>
+          </div>
+          <div class="bars" aria-hidden="true"><i style="height:150px"></i><i style="height:96px"></i><i style="height:190px"></i><i style="height:60px"></i><i style="height:124px"></i></div>
+        </a>
+        {rest.length > 0 && (
+          <div class="list">
+            {rest.map((p) => (
+              <a class="item" href={`/writing/${p.id}`}>
+                <div style="flex:1">
+                  <span class="tag">{p.data.kind}</span>{p.data.draft && <span class="tag draft" style="margin-left:6px">Draft</span>}
+                  <h3>{p.data.title}</h3>
+                  <p>{p.data.summary}</p>
+                </div>
+                <span class="box-arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {showSeries && (
+    <section class="band rule">
+      <div class="wrap">
+        <div class="row-head">
+          <h2 class="w">Series · {seriesName}</h2>
+          <p style="color:var(--body)">Decades of software thinking, translated for a new generation of builders</p>
+        </div>
+        <div class="series">
+          {series.map((p) => (
+            <a href={`/writing/${p.id}`}>
+              <div class="cover"><p class="t">Product practice</p><p class="k">{p.data.seriesLabel ?? p.data.kind}</p></div>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.summary}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band rule">
     <div class="wrap">
-      <h1>Own your home field<span class="scr">and stop paying rent on your own data</span></h1>
-      <p class="lede">Homefield Lab helps sports organizations find the gaps their tools leave behind, close them with AI, and own what they build.</p>
-      <div class="actions">
-        <a class="btn" href="/resources/audit-your-social-tech-stack">Get the free audit guide</a>
-        <a class="btn ghost" href="/services">See our services</a>
+      <div class="sec-head">
+        <h2>We do the work we write about</h2>
+        <p>We use AI for nearly everything we do, and we write about what we see. The playbooks, the free tools and the builds all come from the same work.</p>
+      </div>
+      <div class="three">
+        <div class="panel">
+          <h3>We write the playbooks</h3>
+          <p>Practical, specific and free, from people who have done the job.</p>
+          <div class="rows">
+            {writeRows.map((p) => (
+              <a class="rowlink" href={`/writing/${p.id}`}><span class="sw" aria-hidden="true"></span><span class="txt"><b>{p.data.title}</b><small>Read the {p.data.kind.toLowerCase()} →</small></span></a>
+            ))}
+          </div>
+        </div>
+        <div class="panel">
+          <h3>We build for sports</h3>
+          <p>A look at the kinds of systems we build. Shown here on sample data.</p>
+          <div class="sketches">
+            <div class="sk dk"><div aria-hidden="true" style="display:flex;flex-direction:column;gap:4px"><i style="display:flex;gap:4px"><b style="flex:1;height:12px;background:var(--row)"></b><b style="width:22px;height:12px;background:var(--mid)"></b></i><i style="display:flex;gap:4px"><b style="flex:1;height:12px;background:var(--row)"></b><b style="width:22px;height:12px;background:var(--mid)"></b></i><i style="display:flex;gap:4px"><b style="flex:1;height:12px;background:var(--row)"></b><b style="width:22px;height:12px;background:var(--mid)"></b></i></div><span>Partner fulfillment</span></div>
+            <div class="sk"><div aria-hidden="true" style="display:flex;flex-direction:column;gap:6px"><i style="display:flex;gap:6px;align-items:center"><b style="width:14px;height:14px;border-radius:50%;background:var(--mid)"></b><b style="flex:1;height:6px;background:#B9C3D6"></b></i><i style="display:flex;gap:6px;align-items:center"><b style="width:14px;height:14px;border-radius:50%;background:var(--mid)"></b><b style="flex:1;height:6px;background:#B9C3D6"></b></i><i style="display:flex;gap:6px;align-items:center"><b style="width:14px;height:14px;border-radius:50%;background:var(--mid)"></b><b style="flex:1;height:6px;background:#B9C3D6"></b></i></div><span>Roster social check</span></div>
+            <div class="sk"><div aria-hidden="true" style="display:flex;gap:5px;align-items:flex-end;height:56px"><b style="flex:1;height:40%;background:var(--mid)"></b><b style="flex:1;height:70%;background:var(--mid)"></b><b style="flex:1;height:55%;background:var(--mid)"></b><b style="flex:1;height:90%;background:var(--navy)"></b></div><span>Season recap</span></div>
+            <div class="sk dk"><div aria-hidden="true" style="display:flex;flex-direction:column;gap:6px"><i style="display:flex;gap:6px;align-items:center"><b style="width:10px;height:10px;border:1px solid var(--row)"></b><b style="flex:1;height:6px;background:#5A6C94"></b></i><i style="display:flex;gap:6px;align-items:center"><b style="width:10px;height:10px;background:var(--row)"></b><b style="flex:1;height:6px;background:#5A6C94"></b></i><i style="display:flex;gap:6px;align-items:center"><b style="width:10px;height:10px;background:var(--row)"></b><b style="flex:1;height:6px;background:#5A6C94"></b></i></div><span>Deliverables tracker</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>We give away what works</h3>
+          <p>Free skills and guides anyone in sports can use today, including our own product process.</p>
+          <div class="rows">
+            <a class="rowlink" href="/resources/keep-roster-accounts-straight"><span class="sw lt" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34466E" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 7h5M16 11h5"/></svg></span><span class="txt"><b>Roster social check</b><small>Get the free skill →</small></span></a>
+            <div class="rowlink"><span class="sw lt" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34466E" stroke-width="1.6"><rect x="4" y="4" width="16" height="16"/><path d="M4 10h16M10 4v16"/></svg></span><span class="txt"><b>Product kit for builders</b><small>On GitHub, coming soon</small></span></div>
+            <div class="rowlink"><span class="sw lt" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34466E" stroke-width="1.6"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11l1.5 1.5L13 10M9 16l1.5 1.5L13 15"/></svg></span><span class="txt"><b>Sponsor deliverables tracker</b><small>Coming soon</small></span></div>
+          </div>
+        </div>
       </div>
     </div>
-  </header>
+  </section>
+
+  <section class="band navy">
+    <div class="wrap">
+      <h2 style="font-size:clamp(34px,4vw,44px);line-height:1.1;margin-bottom:12px">How we work with you</h2>
+      <p style="max-width:640px;font-size:18px;line-height:28px;color:var(--mist);margin-bottom:40px">Give away the secrets, sell the implementation. When doing it yourself stops making sense, we do it with you, for one department or the whole organization.</p>
+      <div class="offers">
+        <div class="offer"><span class="n">1</span><h3>Train your team</h3><p>Hands-on sessions that get a department using AI on its real work, taught the way product teams think.</p></div>
+        <div class="offer"><span class="n">2</span><h3>Build software for one</h3><p>Custom software that solves your exact problem. We scope it like a product team and build it in weeks.</p></div>
+        <div class="offer"><span class="n">3</span><h3>Roll it out</h3><p>Org-wide implementation: training, tools and a plan, so AI changes how the whole organization works.</p></div>
+        <div class="offer"><span class="n">4</span><h3>Keep it growing</h3><p>A monthly retainer keeps what we built running and grows it into the next part of the business. You own all of it.</p></div>
+      </div>
+      <p style="margin-top:36px"><a class="btn light" href="/work-with-us">See how we work</a></p>
+    </div>
+  </section>
 
   <section class="band">
     <div class="wrap">
-      <div class="feature">
-        <div class="copy">
-          <div class="tag">Free guide</div>
-          <h3>How to audit your social tech stack and find what to cut</h3>
-          <ul>
-            <li>The true annual and monthly cost of your stack, hidden staff hours included</li>
-            <li>A keep, cut, renegotiate, or own call on every tool</li>
-            <li>The first thing worth building, and what not building it costs you each year</li>
-          </ul>
-          <div class="meta">Worksheets included · 15 to 20 hours of team time · <a href="/resources/audit-your-social-tech-stack">See what's inside</a></div>
-        </div>
-        <div class="gate">
-          <div class="gt">Get the guide</div>
-          <p>We'll email it to you. No sales calls unless you ask for one.</p>
-          <form class="lead" novalidate>
-            <label for="em-home">Work email</label>
-            <input id="em-home" type="email" placeholder="you@team.com" autocomplete="email">
-            <button class="btn" type="submit">Send me the guide</button>
-            <div class="ok" hidden>Thanks. Your email app should open with the request ready to send.</div>
-          </form>
-        </div>
+      <div class="sec-head">
+        <p class="label">The team</p>
+        <h2 style="margin-top:14px">People who've built in sports, writing down what they know</h2>
+        <p>Every one of us writes. You'll hear from product, engineering and design, not just a founder.</p>
       </div>
+      <People />
     </div>
   </section>
 
-  <section class="band alt">
-    <div class="wrap">
-      <div class="eyebrow">How we think about it</div>
-      <h2 class="sec-title">Find the gap. Close it. Then decide what to own.</h2>
-      <p class="sec-intro">Every tool gets you part of the way. Your people do the rest by hand, every week. That gap is where the cost hides, and where AI helps first.</p>
-      <div class="idea">
-        <div class="step">
-          <div class="num">1</div>
-          <h3>The outcome gap</h3>
-          <p>A tool gives you a feature. You need an outcome. The space between them gets filled by staff hours.</p>
-          <div class="ex">Your analytics tool exports a spreadsheet. Leadership needs a one-page report.</div>
-        </div>
-        <div class="step">
-          <div class="num">2</div>
-          <h3>Close the gap</h3>
-          <p>Keep the tools you have. Build the missing piece on top, so the report, the recap, or the answer shows up without the busywork.</p>
-          <div class="ex">The sponsor recap that took two days takes an afternoon.</div>
-        </div>
-        <div class="step">
-          <div class="num">3</div>
-          <h3>Rent or own</h3>
-          <p>Run the landlord test on what's left. Tools that only hold your own data are the first ones worth owning.</p>
-          <div class="ex">Is this tool a landlord, or a source?</div>
-        </div>
+  <section class="band soft" id="newsletter">
+    <div class="wrap narrow" style="display:flex;flex-wrap:wrap;gap:32px 64px;align-items:center;justify-content:space-between">
+      <div style="flex:1 1 420px">
+        <p class="label">The newsletter</p>
+        <h2 style="font-size:clamp(30px,3.6vw,40px);line-height:1.12;margin-top:12px">Get the next playbook first</h2>
+        <p style="margin-top:14px;font-size:18px;line-height:28px;color:var(--body)">One useful email when there's something worth sending: new playbooks, free tools and conversations with people who run sports.</p>
       </div>
+      <form class="signup" style="flex:1 1 380px" action="#" method="post" data-newsletter>
+        <label class="sr" for="nl-email">Email address</label>
+        <input id="nl-email" type="email" name="email" placeholder="you@team.com" autocomplete="email" required>
+        <button class="btn" type="submit">Subscribe</button>
+        <p class="note" style="flex-basis:100%">[Newsletter tool not connected yet.]</p>
+      </form>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="head-row">
-        <div>
-          <div class="eyebrow">Resources</div>
-          <h2 class="sec-title">Free guides, AI skills, and articles</h2>
+  <section class="band rule">
+    <div class="wrap narrow">
+      <div class="sec-head"><h2>You've got questions.<br>Here are straight answers.</h2></div>
+      <div class="qtabs" role="tablist">
+        {faqs.map((g, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-tab={g.id}>{g.label}</button>)}
+      </div>
+      {faqs.map((g, i) => (
+        <div class="qgroup" data-group={g.id} hidden={i !== 0}>
+          {g.items.map((q, j) => (
+            <details class="q" open={i === 0 && j === 0}><summary>{q.q}</summary><p>{q.a}</p></details>
+          ))}
         </div>
-        <div class="jumps" aria-label="Browse resources">
-          <a href="/resources">Guides</a>
-          <a href="/resources">Skills</a>
-          <a href="/field-notes">Articles</a>
-          <a class="all" href="/resources">See everything →</a>
-        </div>
-      </div>
-      <div class="cards" data-list="home"></div>
+      ))}
     </div>
   </section>
 
-  <section class="band alt">
-    <div class="wrap">
-      <div class="eyebrow">Working together</div>
-      <h2 class="sec-title" style="margin-bottom:26px">Start small. Own what we build.</h2>
-      <div class="path">
-        <div><div class="lbl">Step 1</div><h3>Social Tech Audit</h3><div class="price">$5,000, credited toward your build</div><p>Two to three weeks. We find your outcome gaps and price the first build.</p></div>
-        <div><div class="lbl">Step 2</div><h3>First build</h3><div class="price">Scoped from the audit</div><p>One system that closes your biggest gap, built on your data and your tools.</p></div>
-        <div><div class="lbl">Step 3</div><h3>Field Retainer</h3><div class="price">Monthly</div><p>We keep it running and keep closing gaps. Everything we build is yours.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap about">
-      <div class="quote">When I ran social at the UFC, I went looking for software that did what we needed. Nothing did. So I left and built it.</div>
-      <div class="bio">
-        <p><strong>Kristin Adams</strong> founded Homefield Lab after two decades in sports and social. She ran social at the UFC, led sports and entertainment at Digital Royalty, then founded Socialie and sold it to PhotoShelter in 2023.</p>
-        <p>Today, closing that kind of gap doesn't take a new company. It takes a clear picture of where the gaps are, and one focused build.</p>
-        <div class="creds">UFC · Digital Royalty · Socialie · PhotoShelter</div>
-        <p style="margin-top:12px"><a class="textlink" href="/about">More about Kristin →</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" style="padding-top:0">
-    <div class="wrap">
-      <div class="panel">
-        <div class="l">Ready to find <span class="scr">your</span> gaps?</div>
-        <p>Start with a Social Tech Audit, or grab the free guide and run it yourself.</p>
-        <a class="btn" href="/services">Start with an audit</a>
-      </div>
-    </div>
-  </section>
-</main>
-</Site>
+  <script>
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.qtabs button');
+    tabs.forEach((t) =>
+      t.addEventListener('click', () => {
+        tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+        document.querySelectorAll<HTMLElement>('.qgroup').forEach((g) => (g.hidden = g.dataset.group !== t.dataset.tab));
+      })
+    );
+  </script>
+</Hf>

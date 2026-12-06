@@ -1,0 +1,29 @@
+---
+import Hf from '../layouts/Hf.astro';
+import { getWriting, metaLine, formatDate } from '../lib/writing';
+const writing = await getWriting();
+---
+<Hf title="Playbooks | Homefield" description="Playbooks, essays and field notes on working with AI in sports, from people who build." current="writing">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="label">Playbooks</p>
+      <h1 style="margin-top:14px">How sports organizations build with AI, written by people who build</h1>
+      <p class="sub">Playbooks you can use today, essays on how sports is changing, and notes from our own work. All free.</p>
+    </div>
+  </header>
+  <section class="wrap" style="padding-bottom:88px">
+    <div class="wlist">
+      {writing.map((p) => (
+        <a class="item" href={`/writing/${p.id}`}>
+          <div style="flex:1">
+            <span class="tag">{p.data.kind}</span>{p.data.draft && <span class="tag draft" style="margin-left:6px">Draft</span>}
+            <h3>{p.data.title}</h3>
+            <p>{p.data.summary}</p>
+            <p class="meta" style="margin-top:12px"><span>{p.data.author}</span><span>{formatDate(p.data.date)}</span><span>{metaLine(p)}</span></p>
+          </div>
+          <span class="box-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Hf>

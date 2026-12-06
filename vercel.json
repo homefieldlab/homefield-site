@@ -4,6 +4,6 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/hidden-cost-of-sports-saas", "destination": "/field-notes/hidden-cost-of-sports-saas", "permanent": true }
+    { "source": "/hidden-cost-of-sports-saas", "destination": "/writing/hidden-cost-of-sports-saas", "permanent": true }
   ]
 }

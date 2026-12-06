@@ -1,0 +1,42 @@
+---
+import Hf from '../../layouts/Hf.astro';
+import { render } from 'astro:content';
+import { getWriting, metaLine, formatDate } from '../../lib/writing';
+
+export async function getStaticPaths() {
+  const writing = await getWriting();
+  return writing.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const cta = d.cta ?? {
+  heading: 'Want help putting this to work?',
+  body: 'We train teams, build custom software and lead AI rollouts for sports organizations.',
+  label: 'Work with us',
+  href: '/work-with-us',
+};
+---
+<Hf title={`${d.title} | Homefield`} description={d.description} ogType="article" current="writing" noindex={d.draft}>
+  <article>
+    <header class="art-head">
+      <div class="wrap">
+        <span class="tag">{d.kind}</span>{d.draft && <span class="tag draft" style="margin-left:6px">Draft</span>}
+        <h1>{d.title}</h1>
+        <p class="dek">{d.summary}</p>
+        <p class="meta"><span>By {d.author}</span><span>{formatDate(d.date)}</span><span>{metaLine(entry)}</span></p>
+      </div>
+    </header>
+    <div class="prose wrap">
+      {d.draft && <p class="draft-note">Draft. This page only appears on the preview link, not the live site.</p>}
+      <Content />
+    </div>
+  </article>
+  <section class="art-cta">
+    <div class="in">
+      <h2>{cta.heading}</h2>
+      <p>{cta.body}</p>
+      <a class="btn light" href={cta.href}>{cta.label}</a>
+    </div>
+  </section>
+</Hf>
