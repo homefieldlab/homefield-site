@@ -68,7 +68,9 @@ const right = [
       </a>
     </div>
     <div class="foot-base">
-      <p class="wordmark" aria-hidden="true">Home<br>field</p>
+      <a class="pennant" href="/" aria-label="Homefield home">
+        {Array.from({ length: 80 }, (_, i) => <span style={`--i:${i}`} aria-hidden="true"></span>)}
+      </a>
       <div class="cols">
         <div><p class="label">Homefield</p><a href="/work-with-us">Work with us</a><a href="/team">Team</a><a href="/work-with-us#contact">Contact</a></div>
         <div><p class="label">Read</p><a href="/writing">Playbooks</a><a href="/resources">Free tools</a><a href="/#newsletter">Newsletter</a></div>
