@@ -93,15 +93,18 @@
       });
     });
   }
-  // Email forms: until a signup tool is connected, open a ready-to-send email.
+  // Email forms: add the address to the newsletter list in Loops.
   document.querySelectorAll('form.lead').forEach(function(f){
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var inp=f.querySelector('input[type=email]'),em=inp?inp.value.trim():'';
       if(!em||em.indexOf('@')<1){if(inp){inp.focus();inp.setAttribute('aria-invalid','true');}return;}
-      var subj=f.closest('#notify')?'Send me new Homefield free tools':'Send me the audit guide';
-      location.href='mailto:hello@homefieldlab.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent('Please send it to: '+em);
-      var ok=f.querySelector('.ok');if(ok)ok.hidden=false;
+      var src=f.closest('#notify')?'Free tools page':'Audit guide';
+      var ok=f.querySelector('.ok');
+      (window.hfSubscribe?window.hfSubscribe(em,src):Promise.resolve(false)).then(function(done){
+        if(ok){ok.textContent=done?"Thanks. You're on the list.":'Something went wrong. Please try again, or email hello@homefieldlab.com.';ok.hidden=false;}
+        if(done&&inp)inp.value='';
+      });
     });
   });
   // Guide landing: sign-up dialog
@@ -117,9 +120,9 @@
       e.preventDefault();
       var inp=gf.querySelector('input[type=email]'),em=inp.value.trim();
       if(!em||em.indexOf('@')<1){inp.focus();inp.setAttribute('aria-invalid','true');return;}
-      // Hook for the signup tool (for example a HubSpot form). Until one is connected, nothing is stored.
-      if(typeof window.hfCapture==='function'){try{window.hfCapture(em,location.pathname);}catch(err){}}
-      location.href=gf.dataset.next;
+      // Add them to the list, then open the guide.
+      var go=function(){location.href=gf.dataset.next;};
+      if(window.hfSubscribe){window.hfSubscribe(em,'Roster accounts guide').then(go,go);}else{go();}
     });
   }
   // Guide page: copy buttons and table-of-contents highlight

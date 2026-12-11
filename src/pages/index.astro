@@ -2,7 +2,6 @@
 import Hf from '../layouts/Hf.astro';
 import { getWriting, metaLine } from '../lib/writing';
 import { faqs } from '../lib/faqs';
-import People from '../components/People.astro';
 
 const writing = await getWriting();
 const featured = writing.find((p) => p.data.featured) ?? writing[0];
@@ -130,16 +129,6 @@ const writeRows = writing.slice(0, 3);
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label">The team</p>
-        <h2 style="margin-top:14px">People who've built in sports, writing down what they know</h2>
-        <p>Every one of us writes. You'll hear from product, engineering and design, not just a founder.</p>
-      </div>
-      <People />
-    </div>
-  </section>
 
   <section class="band soft" id="newsletter">
     <div class="wrap narrow" style="display:flex;flex-wrap:wrap;gap:32px 64px;align-items:center;justify-content:space-between">
@@ -148,11 +137,11 @@ const writeRows = writing.slice(0, 3);
         <h2 style="font-size:clamp(30px,3.6vw,40px);line-height:1.12;margin-top:12px">Get the next playbook first</h2>
         <p style="margin-top:14px;font-size:18px;line-height:28px;color:var(--body)">One useful email when there's something worth sending: new playbooks, free tools and conversations with people who run sports.</p>
       </div>
-      <form class="signup" style="flex:1 1 380px" action="#" method="post" data-newsletter>
+      <form class="signup" style="flex:1 1 380px" action="#" method="post" data-newsletter="Homepage newsletter">
         <label class="sr" for="nl-email">Email address</label>
         <input id="nl-email" type="email" name="email" placeholder="you@team.com" autocomplete="email" required>
         <button class="btn" type="submit">Subscribe</button>
-        <p class="note" style="flex-basis:100%">[Newsletter tool not connected yet.]</p>
+        <p class="note" style="flex-basis:100%" aria-live="polite">One email at a time. Unsubscribe anytime.</p>
       </form>
     </div>
   </section>

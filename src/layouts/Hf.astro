@@ -6,7 +6,7 @@ interface Props {
   title: string;
   description?: string;
   ogType?: 'website' | 'article';
-  current?: string; // 'writing' | 'tools' | 'work' | 'team' marks that nav link as current
+  current?: string; // 'writing' | 'tools' | 'work' marks that nav link as current
   noindex?: boolean;
 }
 const { title, description, ogType = 'website', current = '', noindex = false } = Astro.props;
@@ -18,7 +18,6 @@ const left = [
 ];
 const right = [
   { id: 'newsletter', href: '/#newsletter', label: 'Newsletter' },
-  { id: 'team', href: '/team', label: 'Team' },
   { id: 'contact', href: '/work-with-us#contact', label: 'Contact' },
 ];
 ---
@@ -41,6 +40,7 @@ const right = [
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/Fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <slot name="head" />
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <header class="hf-head">
@@ -73,9 +73,9 @@ const right = [
         <canvas aria-hidden="true"></canvas>
       </a>
       <div class="cols">
-        <div><p class="label">Homefield</p><a href="/work-with-us">Work with us</a><a href="/team">Team</a><a href="/work-with-us#contact">Contact</a></div>
+        <div><p class="label">Homefield</p><a href="/work-with-us">Work with us</a><a href="/work-with-us#contact">Contact</a></div>
         <div><p class="label">Read</p><a href="/writing">Playbooks</a><a href="/resources">Free tools</a><a href="/#newsletter">Newsletter</a></div>
-        <div><p class="label">Social</p><a href="[LINKEDIN URL]">LinkedIn</a></div>
+        <div><p class="label">Social</p><a href="https://www.linkedin.com/in/ka23a/" target="_blank" rel="noopener">LinkedIn</a></div>
       </div>
     </div>
     <p class="fine">Homefield Lab · Philadelphia · © 2026</p>
@@ -113,6 +113,32 @@ const right = [
     new ResizeObserver(size).observe(link);
     img.complete ? start() : img.addEventListener('load', start, { once: true });
   }
+</script>
+<script is:inline>
+  // Newsletter and email signups: sends the address to /api/subscribe, which adds it to Loops.
+  window.hfSubscribe = function (email, source) {
+    return fetch('/api/subscribe', {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, source: source })
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('form[data-newsletter]').forEach(function (f) {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = f.querySelector('input[type=email]'), em = inp.value.trim();
+        var note = f.querySelector('.note'), btn = f.querySelector('button');
+        if (!em || em.indexOf('@') < 1) { inp.focus(); inp.setAttribute('aria-invalid', 'true'); return; }
+        btn.disabled = true;
+        window.hfSubscribe(em, f.dataset.newsletter || 'Homepage newsletter').then(function (ok) {
+          btn.disabled = false;
+          if (ok) { inp.value = ''; note.textContent = "Thanks. You're on the list."; }
+          else { note.textContent = 'Something went wrong. Please try again, or email hello@homefieldlab.com.'; }
+        });
+      });
+    });
+  });
 </script>
 </body>
 </html>
