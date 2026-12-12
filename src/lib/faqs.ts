@@ -23,7 +23,8 @@ export const faqs = [
     id: 'cost',
     label: 'Pricing',
     items: [
-      { q: 'What does training cost?', a: '[YOUR PRICE] for a department session.' },
+      { q: 'What does training cost?', a: 'It depends on the size of the team and how many sessions you want. We give you a fixed quote after a short call.' },
+      { q: 'Can you get our data ready for AI?', a: 'Yes. We pull the data from the tools you already use into one place you own, and set it up so AI can work with it directly. It is a fixed-price setup, quoted after a short call, and often the first thing we build.' },
       { q: 'How are builds priced?', a: 'A fixed price for the build, then a monthly retainer if you want us to keep it running and growing.' },
     ],
   },
