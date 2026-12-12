@@ -1,7 +1,7 @@
 ---
 title: "Software for one"
-description: "You don't have to start a software company to solve a problem at work anymore. What changes when a sports org can build software for one, and when it still makes sense to buy."
-summary: "You don't have to start a software company to solve a problem at work anymore. What changes when a sports org can build software for one, and when it still makes sense to buy."
+description: "When the tools on the market don't fit, a sports org can now build its own. What changes with software for one, and when it still makes sense to buy."
+summary: "When the tools on the market don't fit, a sports org can now build its own. What changes with software for one, and when it still makes sense to buy."
 kind: "Essay"
 pillar: "The shift"
 date: 2026-12-20
