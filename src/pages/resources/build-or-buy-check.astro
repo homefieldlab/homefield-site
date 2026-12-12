@@ -1,0 +1,50 @@
+---
+// Free tool page: the build or buy check (prompt + skill). Not in the Free tools list yet.
+import Hf from '../../layouts/Hf.astro';
+import '../../styles/tools.css';
+import prompt from '../../lib/build-or-buy-prompt.txt?raw';
+const zip = '/downloads/build-or-buy-check.zip';
+---
+<Hf
+  title="The build or buy check | Homefield Lab"
+  description="A free AI prompt and skill for sports organizations: answer a few questions about a problem at work and get a verdict (build, buy, or build around) plus a one-page memo for your boss."
+  current="tools"
+  noindex
+>
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/resources">Free tools</a><span class="sep">/</span><span>Build or buy check</span></nav>
+      <h1>The build or buy check</h1>
+      <p class="sub">Describe a problem at work. Get a verdict, build, buy, or build around, and a one-page memo you can send to your boss.</p>
+      <div class="chips-meta"><span>Works in Claude or ChatGPT</span><span>About 10 minutes</span></div>
+    </div>
+  </header>
+
+  <section class="band">
+    <div class="wrap narrow">
+      <section>
+        <h2>What it does</h2>
+        <p>It asks you six questions about the problem, one at a time. Then it runs four checks: whose data the tool runs on, how many teams touch it, whether it holds sensitive data, and where the hard part lives. You get a verdict, a sketch of the smallest first version if building makes sense, and a memo written for the person who has to say yes.</p>
+        <p style="margin-top:14px">The checks come from <a href="/writing/every-feature-request-is-a-problem-in-disguise">my years building Socialie</a>, and the questions are the same ones in the <a href="/resources/problem-brief">problem brief</a>.</p>
+      </section>
+
+      <section style="margin-top:40px">
+        <h2>Option 1: paste the prompt</h2>
+        <p>Copy this into any AI chat, then answer its questions.</p>
+        <div class="copybox"><span class="txt">{prompt}</span><button type="button" data-copy-box>Copy</button></div>
+      </section>
+
+      <section style="margin-top:40px">
+        <h2>Option 2: add it as a skill</h2>
+        <p>Add the skill to Claude or ChatGPT once, then ask "Should we build or buy this?" any time. Upload the zip file as is. Don't unzip it first.</p>
+        <div class="dl"><a class="btn" href={zip} download>Download the skill (.zip)</a><span>Free · 2 KB · plain-text instructions you can read</span></div>
+      </section>
+
+      <section style="margin-top:40px">
+        <h2>Want a second opinion?</h2>
+        <p>Send me your memo and I'll tell you what I'd do. <a href="mailto:kristin@homefieldlab.com?subject=Build%20or%20buy%20check">kristin@homefieldlab.com</a></p>
+      </section>
+    </div>
+  </section>
+  <script is:inline src="/site.js" defer></script>
+</Hf>
