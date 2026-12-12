@@ -1,57 +1,20 @@
 /* Homefield site behavior: catalog rendering, filters, menu, and the email forms. */
 (function(){
+  // Only what's live. Planned tools live in the Content Map's Idea bank until they're built.
   var items=[
-    {k:'Guide',t:'How to audit your social tech stack and find what to cut',d:'Find what your stack really costs, run the landlord test, and pick the first thing worth building.',href:'/resources/audit-your-social-tech-stack',foot:'Get the guide →'},
     {k:'Skill',t:'Roster social check',d:'Give it your roster. Get each athlete’s real accounts, the fakes flagged, and what changed since last time.',href:'/resources/keep-roster-accounts-straight',foot:'Get the free skill →'},
-    {k:'Note',t:'The hidden cost of sports SaaS',d:'SaaS is cheap to start and quietly expensive to live in. Why the build-versus-buy math flipped.',href:'/writing/hidden-cost-of-sports-saas',foot:'Read the article →'},
-    {k:'Guide',t:'Plan your season',d:'Every date that matters this season in one place, with a calendar builder and seasonal kits.',soon:true,foot:'Free guide'},
-    {k:'Guide',t:'Run sponsor recaps that hold up',d:'Know what you owe each partner, and show what you delivered.',soon:true,foot:'Free guide'}
+    {k:'Template',t:'The problem brief',d:'Six questions to answer before you buy or build anything.',href:'/resources/problem-brief',foot:'Get the template →'},
+    {k:'Note',t:'Every feature request is a problem in disguise',d:'Teams asked us to tell them when athletes posted. The data showed athletes working around us.',href:'/writing/every-feature-request-is-a-problem-in-disguise',foot:'Read the field note →'},
+    {k:'Note',t:'The hidden cost of sports SaaS',d:'SaaS is cheap to start and quietly expensive to live in. Why the build-versus-buy math flipped.',href:'/writing/hidden-cost-of-sports-saas',foot:'Read the article →'}
   ];
   var catalog=[
-    {id:'social',name:'Social and content',intro:'The calendar, game day, and everything around it.',guides:[
-      {t:'Plan your season',p:'Every date that matters this season in one place: the schedule, league dates, birthdays, milestones, and the moments worth posting about.',first:true,pieces:[
-        ['Tool','Season calendar builder','Any team, any sport. Exports to your calendar or a spreadsheet.'],
-        ['Skill','Milestone watch','Know who is close to a record before the game, not after.'],
-        ['Prompts','Seasonal kits','Ready for draft day, signing day, the trade deadline, playoffs, and kickoff.']]},
-      {t:'Run game day content',p:'A plan for before, during, and after the game, with sponsor moments built in and the rights questions answered before you hit post.',pieces:[
-        ['Skill','Game day run of show','Your schedule, roster, and sponsor commitments, turned into a full game day plan.'],
-        ['Skill','Postgame pack','Notes, milestone flags, and graphic copy from the box score.'],
-        ['Skill','Can we post this?','A rights checklist for photos, clips, and drafts.'],
-        ['Prompts','Caption and tag fixer','Fill in missing names, numbers, and game details in your photo library.']]}
+    {id:'building',name:'Building and buying',intro:'Decide what to buy, what to build, and what problem you’re really solving.',guides:[
+      {t:'Write down the problem first',p:'The six questions I asked every time a customer brought me a feature request. Answer them before you look for a tool or build anything.',href:'/resources/problem-brief',pieces:[
+        ['Template','The problem brief','Six questions on one page.']]}
     ]},
     {id:'athletes',name:'Athletes',intro:'Rosters, accounts, and the details that change mid-season.',guides:[
       {t:'Keep your roster’s accounts straight',p:'The right handle for every athlete, the fake accounts flagged, and a tagging list you can paste on game day.',href:'/resources/keep-roster-accounts-straight',pieces:[
         ['Skill','Roster social check','Matches your current roster to each athlete’s real accounts and tells you what changed since last time.']]}
-    ]},
-    {id:'partnerships',name:'Partnerships',intro:'What you owe sponsors, and proof you delivered it.',guides:[
-      {t:'Run sponsor recaps that hold up',p:'Know everything you owe each partner, show what you delivered, and catch make-goods before your partner does.',pieces:[
-        ['Skill','Sponsor deliverables tracker','Every deliverable, deadline, approval, and exclusivity pulled from the agreement.'],
-        ['Skill','Partner recap writer','A recap that checks what was sold against what was delivered.'],
-        ['Tool','Make-good calculator','Sold versus delivered, and what is owed.'],
-        ['Prompts','Sponsor slot check','Make sure your content calendar covers what you promised.'],
-        ['Template','Deliverables calendar','Dates, owners, and approval steps for every partner.']]}
-    ]},
-    {id:'fans',name:'Fans',intro:'Get more from the fan data already in your systems.',guides:[
-      {t:'Use the fan data you already have',p:'Answer fan questions faster, know which renewal calls to make first, and find the segments hiding in the lists you already collect.',pieces:[
-        ['Skill','Fan answer kit','Your ticketing FAQ and venue policies, turned into answers your team can trust.'],
-        ['Skill','Renewal call sheet','A prioritized call list with the context for each account.'],
-        ['Prompts','Segment starter','Segments to try, from the data you already have.']]}
-    ]},
-    {id:'operations',name:'Operations',intro:'The tools, rules, and people behind the work.',guides:[
-      {t:'Audit your tool stack: rent or own',p:'Find out what your tools really cost, how much of them you use, and which ones are worth owning instead of renting.',href:'/resources/audit-your-social-tech-stack',pieces:[
-        ['Tool','Spend calculator','What you pay for each tool, each month and each year.'],
-        ['Tool','Renewal tracker','Every renewal date and notice window, with reminders before you’re locked in again.'],
-        ['Template','Vendor renewal questions','Who owns your data, and what you get back when you leave.']]},
-      {t:'Show leadership what’s working',p:'Turn the exports your platforms already give you into the one page leadership actually reads.',pieces:[
-        ['Skill','Leadership one-pager','Your platform exports in, a clear summary out.']]},
-      {t:'Set AI rules for your team',p:'A plain, practical AI policy sized to your team, that protects your brand voice and the rights to your content.',pieces:[
-        ['Template','AI policy','On-brand and rights-aware, ready to adapt.'],
-        ['Prompts','Policy builder','Fills in the template for your team size and what you publish.']]},
-      {t:'Hire your interns',p:'Write an honest posting, sort a flood of applicants fairly, and reply to every candidate, without a recruiting department.',pieces:[
-        ['Prompts','Posting writer','Honest about game day nights and weekends.'],
-        ['Skill','Screening rubric','Summarizes each applicant against your criteria. You make every call.'],
-        ['Template','Interview kit','Questions and a scorecard.'],
-        ['Template','Candidate replies','Acknowledgments, next steps, and kind declines.']]}
     ]}
   ];
   function gcard(g){
@@ -69,7 +32,7 @@
   var homeList=document.querySelector('[data-list="home"]');
   if(homeList)homeList.innerHTML=[items[0],items[1],items[2]].map(card).join('');
   var moreList=document.querySelector('[data-list="more"]');
-  if(moreList)moreList.innerHTML=items.slice(1,4).map(card).join('');
+  if(moreList)moreList.innerHTML=items.slice(0,3).map(card).join('');
   var pbList=document.querySelector('[data-list="catalog"]');
   function renderPB(f){
     var html=catalog.filter(function(d){return f==='all'||d.id===f;}).map(function(d){
@@ -82,7 +45,7 @@
     document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.f===f));});
   }
   if(pbList){
-    var areas=['social','athletes','partnerships','fans','operations','articles'];
+    var areas=['building','athletes','articles'];
     var fromHash=function(){var h=location.hash.slice(1);return areas.indexOf(h)>-1?h:'all';};
     renderPB(fromHash());
     window.addEventListener('hashchange',function(){renderPB(fromHash());});
