@@ -1,7 +1,7 @@
 ---
 title: "Software for one"
-description: "For twenty years software solved problems for many. Now a team can build something that solves its own problem, exactly. Here's what that changes in sports."
-summary: "For twenty years software solved problems for many. Now a team can build something that solves its own problem, exactly. Here's what that changes in sports."
+description: "You don't have to start a software company to solve a problem at work anymore. What changes when a sports org can build software for one, and when it still makes sense to buy."
+summary: "You don't have to start a software company to solve a problem at work anymore. What changes when a sports org can build software for one, and when it still makes sense to buy."
 kind: "Essay"
 pillar: "The shift"
 date: 2026-12-20
