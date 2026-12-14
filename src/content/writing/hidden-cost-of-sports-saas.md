@@ -12,9 +12,9 @@ cta:
   href: "/resources/build-or-buy-check"
 ---
 
-I've sat on both sides of the sports software table. I ran social at the UFC, where I was the one buying tools and making them work. Then I built Socialie and spent ten years selling software to teams and leagues. So I know why sports orgs buy what they buy, and I know what the sales pitch leaves out.
+I've sat on both sides of the sports software table. I spent years working on social with Fox Sports, the LA Kings, the UFC, Dwayne Johnson and Shaq, where I was the one picking tools and making them work. Then I built Socialie and spent ten years selling software to teams and leagues. So I know why sports orgs buy what they buy, and I know what the sales pitch leaves out.
 
-For a lot of problems, buying the tool is still the right call. What you approve on the invoice is only part of what it costs you.
+For a lot of problems, buying the tool is still the right call. But what you approve on the invoice is only part of what it costs you.
 
 ## What most sports stacks look like
 
@@ -35,7 +35,7 @@ Look at how the social and content work runs at most sports organizations. You'l
 - **Partner reporting:** proving to sponsors that their deals delivered
 - **Spreadsheets:** usually several, holding whatever none of the tools cover
 
-On top of the point solutions, there are the all-in-one suites that try to cover most of the list in one product, and usually do each part less well.
+Then there are the all-in-one suites that try to cover most of that list. They're usually built for every industry, so they never fill the gaps that are specific to sports. Point solutions pop up to fill those gaps, and teams end up stitching more and more tools together.
 
 Every one of them demoed well, and each does its own job. None of them was built for the quirks of how your organization works or to work with the others. Nobody adds up what that costs, because it never shows up as a line item.
 
