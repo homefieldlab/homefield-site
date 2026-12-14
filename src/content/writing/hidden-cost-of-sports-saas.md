@@ -59,7 +59,7 @@ Over a season, those workarounds cost hours. They also cost the ideas your team 
 
 ### 3. Getting to your own data
 
-Every tool in your stack holds a piece of your history: what you posted, how it did and what you showed partners. Most will give you an export. Few make it easy to see across all of them at once, and switching tools usually means starting your history over.
+Every tool in your stack holds a piece of your history: what you posted, how it did and the reports you sent partners. Most will give you an export. Few make it easy to see your history across all your tools at once, and switching tools usually means starting your history over.
 
 So the questions that matter most are often the hardest to answer. What worked best last season across every platform? Which athletes drive the most for a given partner? Someone ends up pulling exports from four tools to piece it together.
 
