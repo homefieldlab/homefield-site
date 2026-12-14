@@ -63,7 +63,7 @@ For years, renting was the smart trade. Building your own software meant hiring 
 
 AI made building software much cheaper and faster. A tool that used to take a team several months can now be scoped, built and shipped by a small team in weeks. For a growing list of problems, owning something that fits you exactly now costs less than what you'd spend over a few years of renting and working around a tool.
 
-I've seen sports go through a shift like this once already. Around 2009, social media went from something an intern handled on the side to a job every serious organization needed. The teams and leagues that moved early built audiences and skills that the late movers spent years catching up to. This time the shift is in the software your organization runs on and who owns it.
+I've seen sports go through a shift like this once already. Around 2009, social media went from something one person handled on the side to a job every serious organization needed. The teams and leagues that moved early built audiences and skills that the late movers spent years catching up to. This time the shift is in the software your organization runs on and who owns it.
 
 ## Where to start
 
