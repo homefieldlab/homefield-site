@@ -1,0 +1,144 @@
+---
+// Layout for the Dec 2026 site: bright pages, navy boards, centered pennant nav, First Round style footer.
+import '../styles/hf.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  current?: string; // 'writing' | 'tools' | 'work' marks that nav link as current
+  noindex?: boolean;
+}
+const { title, description, ogType = 'website', current = '', noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const left = [
+  { id: 'writing', href: '/writing', label: 'Playbooks' },
+  { id: 'tools', href: '/resources', label: 'Free tools' },
+  { id: 'work', href: '/work-with-us', label: 'Work with us' },
+];
+const right = [
+  { id: 'newsletter', href: '/#newsletter', label: 'Newsletter' },
+  { id: 'contact', href: '/work-with-us#contact', label: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+{description && <meta name="description" content={description}>}
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<meta property="og:title" content={title}>
+{description && <meta property="og:description" content={description}>}
+<meta property="og:type" content={ogType}>
+<meta property="og:url" content={canonical}>
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/Fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<slot name="head" />
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="hf-head">
+  <nav class="hf-nav wrap" aria-label="Main">
+    {left.map((l) => <a href={l.href} aria-current={current === l.id ? 'page' : undefined}>{l.label}</a>)}
+    <a class="hf-brand" href="/" aria-label="Homefield home"><img src="/logo2.png" alt="Homefield" width="124" height="62"></a>
+    {right.map((l) => <a href={l.href} aria-current={current === l.id ? 'page' : undefined}>{l.label}</a>)}
+  </nav>
+</header>
+
+<main>
+<slot />
+</main>
+
+<footer class="hf-foot">
+  <div class="wrap" style="max-width:1376px">
+    <div class="paths">
+      <a class="path" href="/resources">
+        <div><p class="label">Free tools</p><p class="big">Not ready for a build yet?</p><p>Start with the free guides and skills. They work on the tools you already have.</p></div>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+      <a class="path" href="/#newsletter">
+        <div><p class="label">Newsletter</p><p class="big">Want the next playbook first?</p><p>One useful email when there's something worth sending.</p></div>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="foot-base">
+      <a class="pennant" href="/" aria-label="Homefield home">
+        <img src="/logo2-white.png" alt="" width="420" height="210">
+        <canvas aria-hidden="true"></canvas>
+      </a>
+      <div class="cols">
+        <div><p class="label">Homefield</p><a href="/work-with-us">Work with us</a><a href="/work-with-us#contact">Contact</a></div>
+        <div><p class="label">Read</p><a href="/writing">Playbooks</a><a href="/resources">Free tools</a><a href="/#newsletter">Newsletter</a></div>
+        <div><p class="label">Social</p><a href="https://www.linkedin.com/in/ka23a/" target="_blank" rel="noopener">LinkedIn</a></div>
+      </div>
+    </div>
+    <p class="fine">Homefield Lab · Philadelphia · © 2026</p>
+  </div>
+</footer>
+<script>
+  // Footer pennant: redraw the logo one pixel column at a time with a wave that grows from the pole to the tip.
+  const link = document.querySelector<HTMLAnchorElement>('.pennant');
+  const canvas = link?.querySelector('canvas');
+  const img = link?.querySelector('img');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (link && canvas && img && !still) {
+    const ctx = canvas.getContext('2d');
+    let visible = false, w = 0, h = 0, pad = 0, dpr = 1;
+    const size = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = link.clientWidth; h = link.clientHeight; pad = Math.round(h * 0.08);
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round((h + pad * 2) * dpr);
+      canvas.style.top = `${-pad}px`; canvas.style.height = `${h + pad * 2}px`;
+    };
+    const draw = (t: number) => {
+      if (!ctx) return;
+      const W = canvas.width, H = h * dpr, P = pad * dpr, amp = h * 0.05 * dpr;
+      const sw = img.naturalWidth, sh = img.naturalHeight;
+      ctx.clearRect(0, 0, W, canvas.height);
+      for (let x = 0; x < W; x++) {
+        const f = x / W;                                   // 0 at the pole, 1 at the tip
+        const y = Math.sin(f * 5.2 - t * 0.0026) * amp * f + Math.sin(t * 0.0007) * amp * 0.35 * f;
+        ctx.drawImage(img, f * sw, 0, sw / W + 0.5, sh, x, P + y, 1, H);
+      }
+    };
+    const loop = (t: number) => { if (visible) draw(t); requestAnimationFrame(loop); };
+    const start = () => { size(); link.classList.add('live'); requestAnimationFrame(loop); };
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(link);
+    new ResizeObserver(size).observe(link);
+    img.complete ? start() : img.addEventListener('load', start, { once: true });
+  }
+</script>
+<script is:inline>
+  // Newsletter and email signups: sends the address to /api/subscribe, which adds it to Loops.
+  window.hfSubscribe = function (email, source) {
+    return fetch('/api/subscribe', {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, source: source })
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('form[data-newsletter]').forEach(function (f) {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = f.querySelector('input[type=email]'), em = inp.value.trim();
+        var note = f.querySelector('.note'), btn = f.querySelector('button');
+        if (!em || em.indexOf('@') < 1) { inp.focus(); inp.setAttribute('aria-invalid', 'true'); return; }
+        btn.disabled = true;
+        window.hfSubscribe(em, f.dataset.newsletter || 'Homepage newsletter').then(function (ok) {
+          btn.disabled = false;
+          if (ok) { inp.value = ''; note.textContent = "Thanks. You're on the list."; }
+          else { note.textContent = 'Something went wrong. Please try again, or email hello@homefieldlab.com.'; }
+        });
+      });
+    });
+  });
+</script>
+</body>
+</html>
