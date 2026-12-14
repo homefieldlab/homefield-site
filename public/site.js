@@ -5,7 +5,6 @@
     {k:'Skill',t:'Roster social check',d:'Give it your roster. Get each athlete’s real accounts, the fakes flagged and what changed since last time.',href:'/resources/keep-roster-accounts-straight',foot:'Get the free skill →'},
     {k:'Template',t:'The problem brief',d:'Six questions to answer before you buy or build anything.',href:'/resources/problem-brief',foot:'Get the template →'},
     {k:'Note',t:'Every feature request is a problem in disguise',d:'Teams asked us to tell them when athletes posted. The data showed athletes working around us.',href:'/writing/every-feature-request-is-a-problem-in-disguise',foot:'Read the field note →'},
-    {k:'Note',t:'The hidden cost of sports SaaS',d:'SaaS is cheap to start and quietly expensive to live in. Why the build-versus-buy math flipped.',href:'/writing/hidden-cost-of-sports-saas',foot:'Read the article →'}
   ];
   var catalog=[
     {id:'building',name:'Building and buying',intro:'Decide what to buy, what to build and what problem you’re really solving.',guides:[

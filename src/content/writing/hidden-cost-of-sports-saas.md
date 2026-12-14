@@ -4,6 +4,7 @@ description: "Software-as-a-service is cheap to start and quietly expensive to l
 summary: "SaaS is cheap to start and quietly expensive to live in. The real cost of the rented sports tech stack, and why the math just changed."
 kind: "Essay"
 pillar: "The shift"
+draft: true
 date: 2026-07-03
 cta:
   heading: "Want to know what your stack really costs?"
