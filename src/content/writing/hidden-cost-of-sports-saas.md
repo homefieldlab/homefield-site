@@ -4,30 +4,40 @@ description: "Kristin Adams on the costs of a rented sports tech stack that neve
 summary: "The costs of a rented sports tech stack that never show up on the invoice, and why building your own is finally on the table."
 kind: "Essay"
 pillar: "The shift"
-draft: true
 date: 2026-07-03
 cta:
-  heading: "Want to know what your stack really costs?"
-  body: "We help sports organizations see where they're renting what they could own, and build the piece that's missing."
-  label: "Work with us"
-  href: "/work-with-us"
+  heading: "Got a tool you're not sure about?"
+  body: "The build or buy check walks you through one problem and gives you a verdict plus a one-page memo for your boss. It's free."
+  label: "Try the build or buy check"
+  href: "/resources/build-or-buy-check"
 ---
 
-I built a sports SaaS company, so I know the pitch well. I gave it for years. Buy the tool, skip the build, go live in weeks and let someone else handle the maintenance. For a lot of teams and leagues, that was the right call, and for plenty of problems it still is.
+I've sat on both sides of the sports software table. I ran social at the UFC, where I was the one buying tools and making them work. Then I built Socialie and spent ten years selling software to teams and leagues. So I know why sports orgs buy what they buy, and I know what the sales pitch leaves out.
 
-My issue is with the price. What you approve on the invoice is only part of what the tool costs you.
+For a lot of problems, buying the tool is still the right call. What you approve on the invoice is only part of what it costs you.
 
 ## What most sports stacks look like
 
-Look at how the social and content work runs at most sports organizations. You'll usually find five or six tools, each bought at a different time to solve a different problem:
+Look at how the social and content work runs at most sports organizations. You'll find a tool for almost every step, each bought at a different time to solve a different problem:
 
-- **Publishing:** scheduling and posting
-- **Analytics:** listening and reporting
-- **Assets:** photos and video
-- **Spreadsheets:** usually more than one, holding whatever the tools don't cover
-- **Partner reporting:** sometimes another product on top, to pull it all into something a partner will accept
+- **Publishing:** scheduling and posting across every platform
+- **Listening:** tracking what fans and media are saying
+- **Analytics:** performance reports for each platform
+- **Photos and video:** a library for the team's assets
+- **Clipping:** pulling highlights from the live broadcast
+- **Editing:** cutting and finishing video
+- **Formatting:** resizing content for vertical and every other shape
+- **Graphics:** templates for scores, lineups and announcements
+- **Athlete content:** getting content to players and tracking what they post
+- **Fan content:** finding and getting rights to fan posts
+- **Creators:** finding and managing creator partnerships
+- **Approvals:** getting sign-off from legal, partners and the league
+- **Partner reporting:** proving to sponsors that their deals delivered
+- **Spreadsheets:** usually several, holding whatever none of the tools cover
 
-Every one of them demoed well, and each does its own job fine. None of them was built for how your organization works or to work with the others. Nobody adds up what that costs, because it never shows up as a line item.
+On top of the point solutions, there are the all-in-one suites that try to cover most of the list in one product, and usually do each part less well.
+
+Every one of them demoed well, and each does its own job. None of them was built for the quirks of how your organization works or to work with the others. Nobody adds up what that costs, because it never shows up as a line item.
 
 ## The three costs that never show up on the invoice
 
@@ -47,21 +57,21 @@ Off-the-shelf software is built for the middle of its market. Your season, your 
 
 Over a season, those workarounds cost hours. They also cost the ideas your team drops because the tool makes them too hard to bother with.
 
-### 3. Owning your data
+### 3. Getting to your own data
 
-This is the cost almost no one prices, and the one I care about most.
+Every tool in your stack holds a piece of your history: what you posted, how it did and what you showed partners. Most will give you an export. Few make it easy to see across all of them at once, and switching tools usually means starting your history over.
 
-Your social performance, your content history and the numbers you use to prove value to partners all live inside someone else's product. You can usually get a CSV. You can't get the connected version you work with every day, where you can ask a question and get an answer. When you cancel, you leave with a pile of exports and none of the history behind them.
+So the questions that matter most are often the hardest to answer. What worked best last season across every platform? Which athletes drive the most for a given partner? Someone ends up pulling exports from four tools to piece it together.
 
-<div class="pull">Your own numbers live in someone else's product.</div>
+<div class="pull">The answers are in your tools. They're just spread across all of them.</div>
 
-## Why renting made sense for so long
+## Why building was never on the table
 
-For years, renting was the smart trade. Building your own software meant hiring an engineering team, waiting a year or more and risking something half-finished and already out of date. Almost no sports organization could justify that for its social and content tools, so almost everyone rented.
+For most of my career, I never once heard a sports organization seriously talk about building its own software. Building meant an engineering team, a long timeline and a budget no social or content department would ever get. So nobody weighed building against buying. You picked the tool that came closest and made it work.
 
 ## What changed
 
-AI made building software much cheaper and faster. A tool that used to take a team several months can now be scoped, built and shipped by a small team in weeks. For a growing list of problems, owning something that fits you exactly now costs less than what you'd spend over a few years of renting and working around a tool.
+AI made building software much cheaper and faster. For the first time, a sports org can actually consider building a tool that fits exactly how it works. That's the real shift. You don't have to go all in on AI to get there. You just have to know that building is now an option.
 
 I've seen sports go through a shift like this once already. Around 2009, social media went from something one person handled on the side to a job every serious organization needed. The teams and leagues that moved early built audiences and skills that the late movers spent years catching up to. This time the shift is in the software your organization runs on and who owns it.
 
@@ -69,13 +79,13 @@ I've seen sports go through a shift like this once already. Around 2009, social 
 
 You don't need to rip everything out.
 
-1. **Keep the tools that work for you.** Plenty of them do.
-2. **Find where your stack costs you.** Look for manual work between tools, workarounds and data you can't get to.
-3. **Build where it pays.** Start with the spot where the cost is highest.
-4. **Start with your data.** Off-the-shelf software won't give it back to you, and everything else you build sits on top of it.
+1. **Keep the tools that work for you.** If your editing tool does exactly what your video team needs, leave it alone.
+2. **Find where your stack costs you.** Ask who exports from one tool into another every week, and what lives in a spreadsheet because no tool holds it.
+3. **Build where it pays.** If one person spends every Monday rebuilding the same partner report, that report is a better first build than a whole new publishing tool.
+4. **Start with your data.** Before you build anything, pull your numbers from your tools into one place you control. Everything else you build will need it.
+
+Not sure whether a problem is worth building for? The [build or buy check](/resources/build-or-buy-check) walks you through one problem at a time and gives you a verdict plus a one-page memo you can share.
 
 ## Before you renew
 
-I still think SaaS is the right answer for plenty of problems. I'd just rather you choose it on purpose than pay its hidden costs out of habit.
-
-Before your next renewal, add up the hours your team spends exporting, rebuilding reports and keeping that master spreadsheet current. That total is the real price of the tool.
+Before your next renewal, add up the hours your team spends exporting, rebuilding reports and keeping that master spreadsheet current. That total is part of what the tool really costs.
