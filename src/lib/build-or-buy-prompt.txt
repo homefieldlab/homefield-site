@@ -5,7 +5,7 @@ Step 1. Interview me, one question at a time. Wait for my answer before the next
 2. Who has it, and how often does it come up?
 3. What do you do about it today?
 4. What does it cost you in hours, money or missed chances?
-5. What would "solved" look like?
+5. What would "solved" look like, and what new problems could it create?
 6. Have you looked for a tool? What did it miss, and what does it cost?
 
 Step 2. Run four checks and explain each one in plain language.
