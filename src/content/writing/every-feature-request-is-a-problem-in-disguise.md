@@ -15,7 +15,7 @@ cta:
 
 In the very early days of Socialie, we were focused on helping sports leagues send out their highly valuable content in a secure, organized way. It had to be easy for league and team staff, and a great experience for the athletes receiving it. We spent a lot of time on how that worked.
 
-We also knew from the start that the league we were launching with wanted to track it. They wanted to know when their athletes posted their content. So before it ever reached an athlete, we made a call: athletes would post from inside Socialie. Because we were using the social platforms' APIs, we knew in real time when someone hit the post button, and therefore could track every time an athlete posted our content.
+We also knew from the start that the league we were launching with wanted to track when their athletes posted the content. So before it ever reached an athlete, we made a call: athletes would post from inside Socialie. Because we were using the social platforms' APIs, we knew in real time when someone hit the post button, and therefore could track every time an athlete posted our content.
 
 Then we put it in athletes' hands, followed the data, and looked at what was actually happening. A lot of athletes were finding a way around it. They just wanted to open Instagram and post, or open Twitter and post, and they didn't want to go through authentication, which is always a little messy. So they'd screenshot the photo in the Socialie app and post the screenshot. In one early week, that was a third of everything players posted. Very cringy to see.
 
@@ -27,7 +27,7 @@ Then the next question was how we'd still track it for the customer. So we built
 
 That was one of our biggest game changers. Athletes could post the way they were used to, and the amount of content they posted skyrocketed, about 20x in the first two months of that season. And customers could still see every channel their content was posted to. It was a full-circle moment. We were serving the leagues and teams, and giving athletes a great experience at the same time.
 
-We had built exactly what the league asked for, and in one early week a third of the posts were screenshots of our own app. The league didn't need athletes posting inside Socialie. They needed proof their content was getting used, on every channel. Athletes needed to keep posting from Instagram and Twitter the way they always had. Once the data showed us both, Magic Tracking was the obvious thing to build.
+We had built exactly what the league asked for, and in one early week a third of the posts were screenshots of our own app. The league didn't need athletes posting inside Socialie. They needed proof their content was getting used, on every channel. Athletes needed to keep posting from Facebook and Twitter the way they always had. Once the data showed us both, Magic Tracking was the obvious thing to build.
 
 That's when I stopped taking requests at face value. "Tell us when athletes post" was a solution someone had already picked. The problem underneath it took a few weeks of screenshots to find.
 
