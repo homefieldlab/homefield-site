@@ -1,7 +1,7 @@
 ---
 title: "The hidden cost of sports SaaS"
-description: "Software-as-a-service is cheap to start and quietly expensive to live in. Kristin Adams on the real cost of the rented sports tech stack, and why the build-vs-buy math just flipped."
-summary: "SaaS is cheap to start and quietly expensive to live in. The real cost of the rented sports tech stack, and why the math just changed."
+description: "Kristin Adams on the costs of a rented sports tech stack that never show up on the invoice, and why building your own is finally on the table."
+summary: "The costs of a rented sports tech stack that never show up on the invoice, and why building your own is finally on the table."
 kind: "Essay"
 pillar: "The shift"
 draft: true
@@ -13,81 +13,69 @@ cta:
   href: "/work-with-us"
 ---
 
-I built a sports SaaS company. I know exactly how good the pitch is, because I used to give it. Buy the tool, skip the build, go live in weeks, let someone else handle the maintenance. For a lot of teams and leagues, that was, and still is, the right call.
+I built a sports SaaS company, so I know the pitch well. I gave it for years. Buy the tool, skip the build, go live in weeks and let someone else handle the maintenance. For a lot of teams and leagues, that was the right call, and for plenty of problems it still is.
 
-So this is not an argument that software-as-a-service is bad. It is an argument that the price on the invoice is not the price you pay.
+My issue is with the price. What you approve on the invoice is only part of what the tool costs you.
 
 ## What most sports stacks look like
 
-Walk into most sports organizations and look at how the social and content operation actually runs. You will usually find five or six tools, each bought at a different time to solve a different problem:
+Look at how the social and content work runs at most sports organizations. You'll usually find five or six tools, each bought at a different time to solve a different problem:
 
-- **Publishing:** one tool for scheduling and posting
-- **Analytics:** one for listening and reporting
-- **Assets:** one for photos and video
-- **Spreadsheets:** one, or three, holding the parts none of the tools cover
-- **Partner reporting:** maybe a product on top to stitch it into something a partner will accept
+- **Publishing:** scheduling and posting
+- **Analytics:** listening and reporting
+- **Assets:** photos and video
+- **Spreadsheets:** usually more than one, holding whatever the tools don't cover
+- **Partner reporting:** sometimes another product on top, to pull it all into something a partner will accept
 
-Each one is fine. Each one demos well. The problem is that none of them were built for how your organization works, and none of them were built to work with each other.
-
-That is where the cost hides. It does not show up as a line item, so nobody adds it up.
+Every one of them demoed well, and each does its own job fine. None of them was built for how your organization works or to work with the others. Nobody adds up what that costs, because it never shows up as a line item.
 
 ## The three costs that never show up on the invoice
 
 ### 1. Integration
 
-When your tools do not talk, your people become the integration.
+When your tools don't talk to each other, your people do the connecting.
 
 - Someone exports from one system and imports into another.
-- Someone rebuilds the same report every month because the dashboard almost does it but not quite.
-- Someone keeps the master spreadsheet current because it is the only place the whole picture lives.
+- Someone rebuilds the same report every month because the dashboard gets close but never all the way.
+- Someone keeps the master spreadsheet current, because it's the only place the whole picture lives.
 
-That work is real, it is recurring and it is done by your most capable people instead of the work you hired them for.
+That work happens every week, and it usually falls on your most capable people.
 
 ### 2. Fit
 
-Off-the-shelf software is built for the average of its whole market, which means it is built for no one in particular. So you bend how you work to match the tool.
+Off-the-shelf software is built for the middle of its market. Your season, your roster moves, your game-day rhythm and your partner obligations had no say in how it works. So your team bends to the tool and fills the gaps with workarounds.
 
-Your season, your roster moves, your game-day rhythm, your partner obligations and the way your org is structured didn't shape the software. Your team absorbs the gap with workarounds. Over a year those workarounds are a tax you pay in time, and in the things you decide not to bother doing because the tool makes them hard.
+Over a season, those workarounds cost hours. They also cost the ideas your team drops because the tool makes them too hard to bother with.
 
 ### 3. Owning your data
 
-This is the one almost no one prices, and the one I care about most.
+This is the cost almost no one prices, and the one I care about most.
 
-Your social performance, your content history, your athlete and account relationships and the numbers you use to prove value to partners all live inside someone else's product. You can usually get a CSV. What you cannot get is the living, connected, searchable foundation, because that foundation is the product, and the product is not yours. The day you cancel, the export is a graveyard.
+Your social performance, your content history and the numbers you use to prove value to partners all live inside someone else's product. You can usually get a CSV. You can't get the connected version you work with every day, where you can ask a question and get an answer. When you cancel, you leave with a pile of exports and none of the history behind them.
 
-<div class="pull">You were not buying an asset. You were renting access to your own information.</div>
-
-Add those up and SaaS is cheap to start and quietly expensive to live in. You pay in overhead, in fit and in ownership, and none of it appears on the invoice you approve.
+<div class="pull">Your own numbers live in someone else's product.</div>
 
 ## Why renting made sense for so long
 
-For a long time this was simply the trade you made, because the alternative was worse. Building custom software meant:
-
-- a full engineering team
-- a long runway
-- a real chance of ending up with something half-finished and already dated
-
-Almost no sports organization could justify that for its social and content stack, so almost everyone rented. That was the rational choice.
+For years, renting was the smart trade. Building your own software meant hiring an engineering team, waiting a year or more and risking something half-finished and already out of date. Almost no sports organization could justify that for its social and content tools, so almost everyone rented.
 
 ## What changed
 
-The cost of building. AI has made building your own software dramatically cheaper and faster. Work that used to take a team and many months can now be scoped, built and shipped in a fraction of the time.
+AI made building software much cheaper and faster. A tool that used to take a team several months can now be scoped, built and shipped by a small team in weeks. For a growing list of problems, owning something that fits you exactly now costs less than what you'd spend over a few years of renting and working around a tool.
 
-The math that made renting the obvious answer for years has flipped for a growing set of things, and it is starting to flip in sports. When owning a system that fits you exactly is no longer a multi-year project, "just buy the tool" stops being the automatic answer.
-
-I have seen this kind of moment before. Around 2009, social media went from a novelty someone handled on the side to a function every serious sports organization needed. The teams and leagues that moved early built advantages the ones who waited never fully closed. This time, the thing to move on is the technology underneath: whether what your organization runs on is something you rent and bend to, or something built for you that you own.
+I've seen sports go through a shift like this once already. Around 2009, social media went from something an intern handled on the side to a job every serious organization needed. The teams and leagues that moved early built audiences and skills that the late movers spent years catching up to. This time the shift is in the software your organization runs on and who owns it.
 
 ## Where to start
 
-None of this means ripping everything out and building from scratch.
+You don't need to rip everything out.
 
-1. **Keep the tools that serve you.** Plenty of them do.
-2. **Find where the rented stack costs you.** Look for overhead, bad fit and data you can't get to.
-3. **Build custom where custom pays.** Not everywhere. Just where the cost is highest.
-4. **Start with your data.** It's the piece off-the-shelf software will never give you, and the piece everything else is built on.
+1. **Keep the tools that work for you.** Plenty of them do.
+2. **Find where your stack costs you.** Look for manual work between tools, workarounds and data you can't get to.
+3. **Build where it pays.** Start with the spot where the cost is highest.
+4. **Start with your data.** Off-the-shelf software won't give it back to you, and everything else you build sits on top of it.
 
-## The short version
+## Before you renew
 
-I am not against SaaS. I built it, sold it and I still think it is the right answer for plenty of problems. I am against paying its hidden costs out of habit, right when the alternative became real.
+I still think SaaS is the right answer for plenty of problems. I'd just rather you choose it on purpose than pay its hidden costs out of habit.
 
-If you haven't looked closely at what your stack really costs, now is a good time. The number is bigger than the invoice, and for the first time in a long time, you have a real choice about it.
+Before your next renewal, add up the hours your team spends exporting, rebuilding reports and keeping that master spreadsheet current. That total is the real price of the tool.
