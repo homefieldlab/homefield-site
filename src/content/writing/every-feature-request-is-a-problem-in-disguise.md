@@ -17,11 +17,11 @@ In the very early days of Socialie, we were focused on helping sports leagues se
 
 We also knew from the start that the league we were launching with wanted to track when their athletes posted the content. So before it ever reached an athlete, we made a call: athletes would post from inside Socialie. Because we were using the social platforms' APIs, we knew in real time when someone hit the post button, and therefore could track every time an athlete posted our content.
 
-Then we put it in athletes' hands, followed the data, and looked at what was actually happening. A lot of athletes were finding a way around it. They just wanted to open Instagram and post, or open Twitter and post, and they didn't want to go through authentication, which is always a little messy. So they'd screenshot the photo in the Socialie app and post the screenshot. In one early week, that was a third of everything players posted. Very cringy to see.
+Then we put it in athletes' hands, followed the data and looked at what was actually happening. A lot of athletes were finding a way around it. They just wanted to open Instagram and post, or open Twitter and post, and they didn't want to go through authentication, which is always a little messy. So they'd screenshot the photo in the Socialie app and post the screenshot. In one early week, that was a third of everything players posted. Very cringy to see.
 
 So we had to rethink how to give athletes a great experience while still giving our customers the data they were asking for.
 
-The answer was letting athletes download the content. Save it to their phone, open their apps, and post natively, the way they'd been posting for years.
+The answer was letting athletes download the content. Save it to their phone, open their apps and post natively, the way they'd been posting for years.
 
 Then the next question was how we'd still track it for the customer. So we built a system called Magic Tracking. It looked at what athletes were posting to their social accounts and checked whether it matched something the customer had sent them through Socialie.
 

@@ -1,19 +1,19 @@
-/* Homefield site behavior: catalog rendering, filters, menu, and the email forms. */
+/* Homefield site behavior: catalog rendering, filters, menu and the email forms. */
 (function(){
   // Only what's live. Planned tools live in the Content Map's Idea bank until they're built.
   var items=[
-    {k:'Skill',t:'Roster social check',d:'Give it your roster. Get each athlete’s real accounts, the fakes flagged, and what changed since last time.',href:'/resources/keep-roster-accounts-straight',foot:'Get the free skill →'},
+    {k:'Skill',t:'Roster social check',d:'Give it your roster. Get each athlete’s real accounts, the fakes flagged and what changed since last time.',href:'/resources/keep-roster-accounts-straight',foot:'Get the free skill →'},
     {k:'Template',t:'The problem brief',d:'Six questions to answer before you buy or build anything.',href:'/resources/problem-brief',foot:'Get the template →'},
     {k:'Note',t:'Every feature request is a problem in disguise',d:'Teams asked us to tell them when athletes posted. The data showed athletes working around us.',href:'/writing/every-feature-request-is-a-problem-in-disguise',foot:'Read the field note →'},
     {k:'Note',t:'The hidden cost of sports SaaS',d:'SaaS is cheap to start and quietly expensive to live in. Why the build-versus-buy math flipped.',href:'/writing/hidden-cost-of-sports-saas',foot:'Read the article →'}
   ];
   var catalog=[
-    {id:'building',name:'Building and buying',intro:'Decide what to buy, what to build, and what problem you’re really solving.',guides:[
+    {id:'building',name:'Building and buying',intro:'Decide what to buy, what to build and what problem you’re really solving.',guides:[
       {t:'Write down the problem first',p:'The six questions I asked every time a customer brought me a feature request. Answer them before you look for a tool or build anything.',href:'/resources/problem-brief',pieces:[
         ['Template','The problem brief','Six questions on one page.']]}
     ]},
-    {id:'athletes',name:'Athletes',intro:'Rosters, accounts, and the details that change mid-season.',guides:[
-      {t:'Keep your roster’s accounts straight',p:'The right handle for every athlete, the fake accounts flagged, and a tagging list you can paste on game day.',href:'/resources/keep-roster-accounts-straight',pieces:[
+    {id:'athletes',name:'Athletes',intro:'Rosters, accounts and the details that change mid-season.',guides:[
+      {t:'Keep your roster’s accounts straight',p:'The right handle for every athlete, the fake accounts flagged and a tagging list you can paste on game day.',href:'/resources/keep-roster-accounts-straight',pieces:[
         ['Skill','Roster social check','Matches your current roster to each athlete’s real accounts and tells you what changed since last time.']]}
     ]}
   ];
@@ -39,7 +39,7 @@
       return '<div class="dom"><div class="dh"><h2>'+d.name+'</h2><div class="di">'+d.intro+'</div></div><div class="gcards">'+d.guides.map(gcard).join('')+'</div></div>';
     }).join('');
     if(f==='all'||f==='articles'){
-      html+='<div class="dom"><div class="dh"><h2>Articles</h2><div class="di">How we think about tools, data, and AI in sports.</div></div><div class="cards">'+items.filter(function(i){return i.k==='Note';}).map(card).join('')+'</div></div>';
+      html+='<div class="dom"><div class="dh"><h2>Articles</h2><div class="di">How we think about tools, data and AI in sports.</div></div><div class="cards">'+items.filter(function(i){return i.k==='Note';}).map(card).join('')+'</div></div>';
     }
     pbList.innerHTML=html;
     document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.f===f));});

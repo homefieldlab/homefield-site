@@ -4,7 +4,7 @@ export const faqs = [
     id: 'basics',
     label: 'The basics',
     items: [
-      { q: 'What does Homefield do?', a: 'We write the playbooks for working with AI in sports, give away the tools to use them, and build software and lead AI rollouts for the organizations that want it done with them.' },
+      { q: 'What does Homefield do?', a: 'We write the playbooks for working with AI in sports, give away the tools to use them and build software and lead AI rollouts for the organizations that want it done with them.' },
       { q: 'What do you mean by software for one?', a: 'Most software is built for thousands of companies, so it fits everyone a little. Now a team can have something built that solves its own problem exactly. That is most of what we build.' },
       { q: 'Is it all AI?', a: 'We use AI for nearly everything, but people run the show. People define the problem, choose the solution, pick the design and make the calls. AI is how we do it faster.' },
       { q: 'Who is this for?', a: 'People who work in sports, especially in social, marketing and partnerships, at teams, leagues, athletic departments, agencies and the companies around them.' },
