@@ -18,7 +18,7 @@
     ]}
   ];
   function gcard(g){
-    var st=g.href?'<span class="first">Free now</span>':(g.first?'<span class="first">First up</span>':'<span class="soon">Coming soon</span>');
+    var st=g.href?'':(g.first?'<span class="first">First up</span>':'<span class="soon">Coming soon</span>');
     var li=g.pieces.map(function(x){return '<li><span class="pill '+x[0]+'">'+x[0]+'</span><div><b>'+x[1]+'</b><span class="w">'+x[2]+'</span></div></li>';}).join('');
     var foot=g.href?'<a class="foot" href="'+g.href+'">Get the free guide →</a>':'<a class="foot" href="#notify" data-notify>Get it when it launches →</a>';
     return '<div class="gcard"><div class="top"><span class="pill Guide">Guide</span>'+st+'</div><h3>'+g.t+'</h3><p>'+g.p+'</p><div class="cw">Comes with</div><ul>'+li+'</ul>'+foot+'</div>';
