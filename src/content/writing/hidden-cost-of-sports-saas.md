@@ -7,7 +7,7 @@ pillar: "The shift"
 date: 2026-07-03
 cta:
   heading: "Got a tool you're not sure about?"
-  body: "The build or buy check walks you through one problem and gives you a verdict plus a one-page memo for your boss. It's free."
+  body: "The build or buy check walks you through one problem and gives you a verdict plus a one-page proposal for your boss. It's free."
   label: "Try the build or buy check"
   href: "/resources/build-or-buy-check"
 ---
@@ -84,7 +84,7 @@ You don't need to rip everything out.
 3. **Build where it pays.** If one person spends every Monday rebuilding the same partner report, that report is a better first build than a whole new publishing tool.
 4. **Start with your data.** Before you build anything, pull your numbers from your tools into one place you control. Everything else you build will need it.
 
-Not sure whether a problem is worth building for? The [build or buy check](/resources/build-or-buy-check) walks you through one problem at a time and gives you a verdict plus a one-page memo you can share.
+Not sure whether a problem is worth building for? The [build or buy check](/resources/build-or-buy-check) walks you through one problem at a time and gives you a verdict plus a one-page proposal you can share.
 
 ## Before you renew
 

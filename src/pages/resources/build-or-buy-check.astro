@@ -7,15 +7,15 @@ const zip = '/downloads/build-or-buy-check.zip';
 ---
 <Hf
   title="The build or buy check | Homefield Lab"
-  description="A free AI prompt and skill for sports organizations: answer a few questions about a problem at work and get a verdict (build, buy or build around) plus a one-page memo for your boss."
+  description="A free AI prompt and skill for sports organizations: answer a few questions about a problem at work and get a verdict (build, buy or build around) plus a one-page proposal for your boss."
   current="tools"
 >
   <header class="page-head">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/resources">Free tools</a><span class="sep">/</span><span>Build or buy check</span></nav>
       <h1>The build or buy check</h1>
-      <p class="sub">Describe a problem at work. Get a verdict, build, buy or build around, and a one-page memo you can send to your boss.</p>
-      <div class="chips-meta"><span>Works in Claude or ChatGPT</span><span>About 10 minutes</span></div>
+      <p class="sub">Describe a problem at work. Get a verdict (build, buy or build around) and a one-page proposal you can send to your boss.</p>
+      <div class="chips-meta"><span>Works in Claude or ChatGPT</span><span>About 15 minutes</span></div>
     </div>
   </header>
 
@@ -23,7 +23,16 @@ const zip = '/downloads/build-or-buy-check.zip';
     <div class="wrap narrow">
       <section>
         <h2>What it does</h2>
-        <p>It asks you six questions about the problem, one at a time. Then it runs four checks: whose data the tool runs on, how many teams touch it, whether it holds sensitive data and where the hard part lives. You get a verdict, a sketch of the smallest first version if building makes sense, and a memo written for the person who has to say yes.</p>
+        <p>It asks you six questions about the problem, plus a follow-up or two if something important is missing. Then it runs four checks: whose data the tool runs on, how many teams touch it, whether it holds sensitive data and where the hard part lives.</p>
+        <p style="margin-top:14px">You get a one-page proposal written for the person who has to say yes:</p>
+        <ul style="margin-top:10px;padding-left:1.2em">
+          <li>a verdict and why</li>
+          <li>the smallest first version, a pilot and who owns it</li>
+          <li>how you'll know it worked</li>
+          <li>what you told it, what it estimated and what still needs checking</li>
+          <li>a visual or two that fits the problem</li>
+        </ul>
+        <p style="margin-top:14px">If your AI can create files, you'll get a PDF and an editable version. If not, you'll get text to paste into a doc.</p>
         <p style="margin-top:14px">The checks come from <a href="/writing/every-feature-request-is-a-problem-in-disguise">my years building Socialie</a>, and the questions are the same ones in the <a href="/resources/problem-brief">problem brief</a>.</p>
       </section>
 
@@ -36,12 +45,12 @@ const zip = '/downloads/build-or-buy-check.zip';
       <section style="margin-top:40px">
         <h2>Option 2: add it as a skill</h2>
         <p>Add the skill to Claude or ChatGPT once, then ask "Should we build or buy this?" any time. Upload the zip file as is. Don't unzip it first.</p>
-        <div class="dl"><a class="btn" href={zip} download>Download the skill (.zip)</a><span>Free · 2 KB · plain-text instructions you can read</span></div>
+        <div class="dl"><a class="btn" href={zip} download>Download the skill (.zip)</a><span>Free · 3 KB · plain-text instructions you can read</span></div>
       </section>
 
       <section style="margin-top:40px">
         <h2>Want a second opinion?</h2>
-        <p>Send me your memo and I'll tell you what I'd do. <a href="mailto:kristin@homefieldlab.com?subject=Build%20or%20buy%20check">kristin@homefieldlab.com</a></p>
+        <p>Send me your proposal and I'll tell you what I'd do. <a href="mailto:kristin@homefieldlab.com?subject=Build%20or%20buy%20check">kristin@homefieldlab.com</a></p>
       </section>
     </div>
   </section>
